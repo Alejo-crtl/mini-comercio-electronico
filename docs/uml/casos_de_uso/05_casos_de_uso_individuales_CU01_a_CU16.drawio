@@ -1,0 +1,755 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T08:50:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="cu-01" name="CU-01 - Productos">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-01: Explorar, buscar y filtrar catálogo de productos  (Módulo Productos)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente (Visitante o Registrado)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-01
+Explorar, buscar y filtrar catálogo de productos" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-04, RN-14)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Limpiar filtros): En el paso 4, el cliente pulsa &#x27;L..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Rango de precio inválido): Si el precio mínimo es m..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-01, RF-02  |  RN: RN-04, RN-14
+Precondición: Existen productos activos cargados en el sistema y el usuario accede a la página principal de la tienda.
+Postcondición: Éxito: El cliente visualiza los productos acordes a su búsqueda. Fallo: Se mantiene el estado previo con mensaje informativo." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-02" name="CU-02 - Productos">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-02: Consultar detalle de producto  (Módulo Productos)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente (Visitante o Registrado)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-02
+Consultar detalle de producto" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-04, RN-05)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Producto agotado): En el paso 2, si stock = 0, el s..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Producto inactivo o inexistente): Si el producto fu..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-03  |  RN: RN-04, RN-05
+Precondición: El cliente visualiza un producto en el catálogo o en su carrito.
+Postcondición: Éxito: El cliente conoce el detalle y disponibilidad real del artículo." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-03" name="CU-03 - Productos">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-03: Crear y editar producto en panel administrativo  (Módulo Productos)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-03
+Crear y editar producto en panel administrativo" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-02, RN-03, RN-10, RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Cancelar): En el paso 3, el administrador pulsa &#x27;Ca..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Error de validación): Si falta un campo obligatorio..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-04, RF-05  |  RN: RN-02, RN-03, RN-10, RN-15
+Precondición: El administrador ha iniciado sesión con rol ADMIN y se encuentra en el panel &#x27;Gestión de Productos&#x27;.
+Postcondición: Éxito: El producto queda creado o actualizado en el inventario sin alterar precios de órdenes históricas." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-04" name="CU-04 - Productos">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-04: Desactivar / eliminar lógicamente un producto  (Módulo Productos)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-04
+Desactivar / eliminar lógicamente un producto" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-04, RN-14, RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Reactivación): El administrador puede volver a acti..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Falla de persistencia): Si ocurre un error interno,..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-06  |  RN: RN-04, RN-14, RN-15
+Precondición: El administrador está autenticado en el panel &#x27;Gestión de Productos&#x27; y existe al menos un producto registrado.
+Postcondición: Éxito: El producto queda oculto del catálogo público preservando integridad con órdenes pasadas." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-05" name="CU-05 - Clientes">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-05: Registrar nueva cuenta de cliente  (Módulo Clientes)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente Visitante" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-05
+Registrar nueva cuenta de cliente" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-01, RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Fusión de carrito): Si el visitante ya tenía ítems ..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Correo duplicado): Si el correo ya existe en el sis..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-07  |  RN: RN-01, RN-15
+Precondición: El usuario no tiene sesión iniciada y accede a la pantalla de Login / Registro.
+Postcondición: Éxito: Nueva cuenta de cliente activa y autenticada. Fallo: No se crea registro en la base de datos." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-06" name="CU-06 - Clientes">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-06: Iniciar y cerrar sesión de usuario  (Módulo Clientes)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente Registrado
+Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-06
+Iniciar y cerrar sesión de usuario" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-01, RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Sincronización de carrito): Si un CLIENTE tenía íte..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Credenciales inválidas): Si el correo no existe o l..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-08, RF-09  |  RN: RN-01, RN-15
+Precondición: El usuario posee una cuenta registrada en el sistema.
+Postcondición: Éxito: Usuario autenticado con acceso estricto a su rol; al cerrar sesión, credenciales limpiadas." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-07" name="CU-07 - Clientes">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-07: Consultar y actualizar perfil y contraseña del cliente  (Módulo Clientes)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente Registrado" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-07
+Consultar y actualizar perfil y contraseña del cliente" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-10, RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Cambio de contraseña): El cliente selecciona &#x27;Cambi..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Contraseña actual incorrecta): En A1, si la contras..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-10, RF-11  |  RN: RN-10, RN-15
+Precondición: El cliente ha iniciado sesión y accede a la sección &#x27;Mi Perfil&#x27;.
+Postcondición: Éxito: Datos de perfil actualizados para futuras órdenes sin modificar órdenes pasadas." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-08" name="CU-08 - Clientes">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-08: Consultar listado y detalle de clientes (Admin)  (Módulo Clientes)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-08
+Consultar listado y detalle de clientes (Admin)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Sin resultados): Si la búsqueda no encuentra client..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Acceso no autorizado): Si un usuario sin rol ADMIN ..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-12  |  RN: RN-15
+Precondición: El administrador ha iniciado sesión con rol ADMIN y accede a la sección &#x27;Clientes&#x27; del panel.
+Postcondición: Éxito: El administrador obtiene visibilidad actualizada de su base de clientes." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-09" name="CU-09 - Carrito">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-09: Agregar producto al carrito de compras  (Módulo Carrito)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente (Visitante o Registrado)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-09
+Agregar producto al carrito de compras" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-04, RN-05, RN-06)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Persistencia inmediata): Si el cliente está autenti..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Exceso de stock): Si la cantidad solicitada + exist..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-13  |  RN: RN-04, RN-05, RN-06
+Precondición: El producto está activo y posee stock mayor a cero.
+Postcondición: Éxito: Producto añadido/incrementado en el carrito y contador actualizado." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-10" name="CU-10 - Carrito">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-10: Modificar cantidades de ítems en el carrito  (Módulo Carrito)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente (Visitante o Registrado)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-10
+Modificar cantidades de ítems en el carrito" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-05, RN-06)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Cantidad llega a cero): Si el usuario intenta reduc..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Supera stock): Si la cantidad supera el stock dispo..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-14, RF-16  |  RN: RN-05, RN-06
+Precondición: El cliente se encuentra en la pantalla &#x27;Carrito de Compras&#x27; y tiene al menos un ítem agregado.
+Postcondición: Éxito: Cantidades y totales del carrito actualizados en tiempo real." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-11" name="CU-11 - Carrito">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-11: Eliminar ítem o vaciar el carrito  (Módulo Carrito)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente (Visitante o Registrado)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-11
+Eliminar ítem o vaciar el carrito" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-06)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Vaciar carrito completo): El cliente pulsa &#x27;Vaciar ..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Error de sincronización): Si falla la actualización..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-15, RF-16  |  RN: RN-06
+Precondición: El cliente visualiza su carrito con al menos un producto.
+Postcondición: Éxito: Carrito actualizado sin el ítem eliminado (o vacío)." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-12" name="CU-12 - Carrito">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-12: Revisar resumen y validar carrito previo al checkout  (Módulo Carrito)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente (Visitante o Registrado)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-12
+Revisar resumen y validar carrito previo al checkout" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-04, RN-05, RN-07, RN-08)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Cliente no autenticado): En el paso 4, si es Visita..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Ítem sin stock o inactivo): El sistema resalta el í..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-16, RF-17, RF-18  |  RN: RN-04, RN-05, RN-07, RN-08
+Precondición: El cliente accede a la vista de Carrito de Compras.
+Postcondición: Éxito: Cliente dirigido a Checkout con carrito verificado." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-13" name="CU-13 - Órdenes">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-13: Confirmar orden de compra (Checkout)  (Módulo Órdenes)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente Registrado" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-13
+Confirmar orden de compra (Checkout)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-03, RN-07, RN-08, RN-09, RN-10, RN-11)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Editar carrito): En el paso 2, el cliente puede reg..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Stock insuficiente de último momento): En el paso 4..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-19, RF-20  |  RN: RN-03, RN-07, RN-08, RN-09, RN-10, RN-11
+Precondición: El cliente está autenticado y posee un carrito con al menos un producto disponible.
+Postcondición: Éxito: Orden registrada en PENDIENTE, stock descontado y carrito vacío. Fallo: Ningún cambio aplicado (atomicidad)." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-14" name="CU-14 - Órdenes">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-14: Consultar historial y detalle de órdenes del cliente  (Módulo Órdenes)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Cliente Registrado" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-14
+Consultar historial y detalle de órdenes del cliente" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-10, RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Sin órdenes): Si el cliente aún no ha comprado, se ..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Intento de ver orden ajena): El sistema deniega el ..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-21, RF-22  |  RN: RN-10, RN-15
+Precondición: El cliente ha iniciado sesión y accede a &#x27;Mis Órdenes&#x27;.
+Postcondición: Éxito: El cliente conoce el estado y detalle histórico de sus compras." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-15" name="CU-15 - Órdenes">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-15: Consultar y filtrar órdenes en panel administrativo  (Módulo Órdenes)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-15
+Consultar y filtrar órdenes en panel administrativo" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Sin coincidencias): Si los filtros no arrojan órden..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Rango de fechas inválido): Si la fecha inicial es p..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-22, RF-23  |  RN: RN-15
+Precondición: El administrador está autenticado con rol ADMIN y accede a la sección &#x27;Órdenes&#x27;.
+Postcondición: Éxito: El administrador tiene control visual completo de los pedidos recibidos." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cu-16" name="CU-16 - Órdenes">
+    <mxGraphModel dx="1020" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="CU-16: Actualizar estado de orden y cancelar con reposición de stock  (Módulo Órdenes)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=13;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="740" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="main_uc" value="CU-16
+Actualizar estado de orden y cancelar con reposición de stock" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="210" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#334155;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="act" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_1" value="Validar precondiciones
+(RN-12, RN-13, RN-15)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc1" value="&lt;&lt;include&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="main_uc" target="inc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_alt" value="Flujo Alternativo
+A1 (Cancelación con reposición): Si la orden está en PE..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alt" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_alt" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_exc" value="Flujo de Excepción
+E1 (Transición inválida): Si se intenta cambiar una ord..." style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Inter;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_exc" value="&lt;&lt;extend&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Inter;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_exc" target="main_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="RF: RF-24  |  RN: RN-12, RN-13, RN-15
+Precondición: El administrador visualiza una orden existente en el panel administrativo.
+Postcondición: Éxito: Estado actualizado consistentemente; si fue cancelada, stock restaurado de forma atómica." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FEF9C3;strokeColor=#CA8A04;fontFamily=Inter;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
