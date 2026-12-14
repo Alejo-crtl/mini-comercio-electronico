@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nexoshop-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nexoshop_db}
+      POSTGRES_USER: ${POSTGRES_USER:-nexoshop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexoshop123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - nexoshop_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexoshop} -d ${POSTGRES_DB:-nexoshop_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  nexoshop_pgdata:
