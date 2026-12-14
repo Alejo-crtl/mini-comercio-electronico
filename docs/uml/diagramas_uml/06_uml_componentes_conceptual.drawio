@@ -1,0 +1,35 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T16:25:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="uml-comp" name="UML Componentes Conceptuales">
+    <mxGraphModel dx="1200" dy="660" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="660" math="0" shadow="0">
+      <root><mxCell id="0" /><mxCell id="1" parent="0" />
+        <mxCell id="pkg_fe" value="Capa de Presentación — Frontend Web (React + shadcn/ui + Radix UI + Tailwind CSS + TanStack Table)" style="shape=module;jettyWidth=10;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Inter;fontSize=12;fontStyle=1;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1"><mxGeometry x="40" y="45" width="1120" height="175" as="geometry" /></mxCell>
+        <mxCell id="c_ds" value="&lt;&lt;library&gt;&gt;
+Design System UI
+(shadcn/ui + Radix + Lucide)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="65" y="100" width="210" height="90" as="geometry" /></mxCell>
+        <mxCell id="c_plp" value="&lt;&lt;component&gt;&gt;
+Tienda Pública
+(Catálogo, PDP, Carrito, Checkout)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="330" y="100" width="250" height="90" as="geometry" /></mxCell>
+        <mxCell id="c_auth" value="&lt;&lt;component&gt;&gt;
+Portal Cliente
+(Login, Registro, Perfil, Órdenes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="630" y="100" width="235" height="90" as="geometry" /></mxCell>
+        <mxCell id="c_adm" value="&lt;&lt;component&gt;&gt;
+Panel Admin
+(TanStack Table + Sheet Drawer)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Inter;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="910" y="100" width="225" height="90" as="geometry" /></mxCell>
+        <mxCell id="pkg_be" value="Capa de Lógica de Negocio — Backend Conceptual (Spring Boot — 4 Módulos Core)" style="shape=module;jettyWidth=10;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=2;fontFamily=Inter;fontSize=12;fontStyle=1;fontColor=#0F766E;spacingTop=8;" vertex="1" parent="1"><mxGeometry x="40" y="290" width="1120" height="165" as="geometry" /></mxCell>
+        <mxCell id="b_prod" value="&lt;&lt;service&gt;&gt;
+Módulo Productos
+(Catálogo, Categorías, Stock)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="75" y="345" width="230" height="82" as="geometry" /></mxCell>
+        <mxCell id="b_cli" value="&lt;&lt;service&gt;&gt;
+Módulo Clientes
+(Auth, RBAC, Direcciones)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="345" y="345" width="230" height="82" as="geometry" /></mxCell>
+        <mxCell id="b_car" value="&lt;&lt;service&gt;&gt;
+Módulo Carrito
+(Ítems, Totales, Fusión)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="615" y="345" width="230" height="82" as="geometry" /></mxCell>
+        <mxCell id="b_ord" value="&lt;&lt;service&gt;&gt;
+Módulo Órdenes
+(ACID, Estados, Auditoría)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.6;fontFamily=Inter;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="885" y="345" width="245" height="82" as="geometry" /></mxCell>
+        <mxCell id="pkg_db" value="Capa de Persistencia Relacional — PostgreSQL (9 Entidades 3FN · Transacciones ACID · Integridad Referencial)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#F8FAFC;strokeColor=#1E3A8A;strokeWidth=2;fontFamily=Inter;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="190" y="525" width="820" height="90" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
