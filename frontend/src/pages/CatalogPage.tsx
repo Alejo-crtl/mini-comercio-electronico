@@ -1,17 +1,18 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ShoppingCart, Filter, SlidersHorizontal, ArrowRight, PackageX, X, Check } from 'lucide-react'
+import { ShoppingCart, Filter, SlidersHorizontal, ArrowRight, PackageX, X } from 'lucide-react'
 import { api } from '../lib/api'
 import { useStore } from '../context/StoreContext'
 import type { CategoriaResponse, ProductoResponse } from '../types/api'
 import { Navbar } from '../components/Navbar'
-import { Badge, Button, Card } from '../components/ui/Primitives'
+import { PriceRangeFilter } from '../components/PriceRangeFilter'
+import { Badge, Button, Card, Sheet } from '../components/ui/Primitives'
 
 export function CatalogPage() {
   const { addToCart } = useStore()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  // Applied filters (only these trigger API queries)
+  // Filtros aplicados (SOLO estos disparan consulta a la API)
   const [q, setQ] = useState(searchParams.get('q') ?? '')
   const [idCategoria, setIdCategoria] = useState<number | undefined>(undefined)
   const [appliedMin, setAppliedMin] = useState<number | undefined>(undefined)
@@ -20,15 +21,10 @@ export function CatalogPage() {
   const [sort, setSort] = useState('fechaCreacion,desc')
   const [page, setPage] = useState(0)
 
-  // Draft price inputs (editing these does NOT reload the grid until user applies)
-  const [draftMin, setDraftMin] = useState('')
-  const [draftMax, setDraftMax] = useState('')
-  const [priceError, setPriceError] = useState<string | null>(null)
-
-  // Mobile filter drawer toggle
+  // Drawer de filtros para teléfono/tablet
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
-  // Data state (stale-while-revalidate to eliminate flashing)
+  // Datos con stale-while-revalidate (sin parpadeo)
   const [categorias, setCategorias] = useState<CategoriaResponse[]>([])
   const [productos, setProductos] = useState<ProductoResponse[]>([])
   const [totalElements, setTotalElements] = useState(0)
@@ -73,38 +69,23 @@ export function CatalogPage() {
     fetchProductos()
   }, [fetchProductos])
 
-  const handleApplyPrice = (e: React.FormEvent) => {
-    e.preventDefault()
-    setPriceError(null)
-    const min = draftMin.trim() !== '' ? Number(draftMin) : undefined
-    const max = draftMax.trim() !== '' ? Number(draftMax) : undefined
-    if ((min !== undefined && (Number.isNaN(min) || min < 0)) || (max !== undefined && (Number.isNaN(max) || max < 0))) {
-      setPriceError('Los precios deben ser números mayores o iguales a 0.')
-      return
-    }
-    if (min !== undefined && max !== undefined && min > max) {
-      setPriceError('El precio mínimo no puede ser mayor que el máximo.')
-      return
-    }
+  const handleApplyPrice = useCallback((min?: number, max?: number) => {
     setAppliedMin(min)
     setAppliedMax(max)
     setPage(0)
     setMobileFiltersOpen(false)
-  }
+  }, [])
 
-  const limpiarFiltros = () => {
+  const limpiarFiltros = useCallback(() => {
     setQ('')
     setIdCategoria(undefined)
-    setDraftMin('')
-    setDraftMax('')
     setAppliedMin(undefined)
     setAppliedMax(undefined)
-    setPriceError(null)
     setSoloEnStock(false)
     setPage(0)
     setSearchParams({})
     setMobileFiltersOpen(false)
-  }
+  }, [setSearchParams])
 
   const activeFilterCount =
     (idCategoria ? 1 : 0) +
@@ -114,21 +95,33 @@ export function CatalogPage() {
 
   const selectedCatName = categorias.find((c) => c.idCategoria === idCategoria)?.nombre
 
-  const FiltersContent = (
+  const renderFilterSections = (prefix: string, hideHeading = false) => (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 font-bold text-slate-900">
-          <Filter className="h-4 w-4 text-blue-600" /> Filtros
-        </span>
-        {activeFilterCount > 0 && (
-          <button onClick={limpiarFiltros} className="text-xs font-semibold text-blue-600 hover:underline cursor-pointer">
-            Limpiar todo
-          </button>
-        )}
-      </div>
+      {(!hideHeading || activeFilterCount > 0) && (
+        <div className="flex items-center justify-between">
+          {!hideHeading ? (
+            <span className="flex items-center gap-2 font-bold text-slate-900">
+              <Filter className="h-4 w-4 text-blue-600" /> Filtros
+            </span>
+          ) : (
+            <span className="text-xs font-medium text-slate-500">
+              {activeFilterCount} filtro(s) activo(s)
+            </span>
+          )}
+          {activeFilterCount > 0 && (
+            <button
+              type="button"
+              onClick={limpiarFiltros}
+              className="text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
+            >
+              Limpiar todo
+            </button>
+          )}
+        </div>
+      )}
 
       <div>
-        <h3 className="text-xs font-bold uppercase text-slate-500 mb-2.5">Categorías</h3>
+        <h3 className="text-xs font-bold uppercase text-slate-500 mb-2">Categorías</h3>
         <div className="flex flex-col gap-1 text-sm">
           <button
             type="button"
@@ -155,46 +148,12 @@ export function CatalogPage() {
         </div>
       </div>
 
-      {/* Price Range Form — manual apply so changing numbers NEVER flashes/reloads the page */}
-      <form onSubmit={handleApplyPrice} className="border-t border-slate-200 pt-4 flex flex-col gap-2.5">
-        <h3 className="text-xs font-bold uppercase text-slate-500">Rango de precio</h3>
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <label htmlFor="precio-min" className="sr-only">Precio mínimo</label>
-            <input
-              id="precio-min"
-              type="number"
-              min={0}
-              step="1"
-              placeholder="Mín $"
-              value={draftMin}
-              onChange={(e) => { setDraftMin(e.target.value); setPriceError(null) }}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
-            />
-          </div>
-          <div>
-            <label htmlFor="precio-max" className="sr-only">Precio máximo</label>
-            <input
-              id="precio-max"
-              type="number"
-              min={0}
-              step="1"
-              placeholder="Máx $"
-              value={draftMax}
-              onChange={(e) => { setDraftMax(e.target.value); setPriceError(null) }}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
-            />
-          </div>
-        </div>
-        {priceError && (
-          <p role="alert" className="text-[11px] font-semibold text-red-600 leading-snug">
-            {priceError}
-          </p>
-        )}
-        <Button type="submit" variant="outline" size="sm" className="w-full">
-          <Check className="h-3.5 w-3.5" /> Aplicar rango
-        </Button>
-      </form>
+      <PriceRangeFilter
+        idPrefix={prefix}
+        appliedMin={appliedMin}
+        appliedMax={appliedMax}
+        onApply={handleApplyPrice}
+      />
 
       <div className="border-t border-slate-200 pt-4">
         <label className="flex items-center justify-between text-sm text-slate-700 cursor-pointer py-1">
@@ -211,7 +170,7 @@ export function CatalogPage() {
   )
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 w-full overflow-x-hidden">
       <Navbar
         initialQuery={q}
         onSearch={(text) => {
@@ -220,86 +179,101 @@ export function CatalogPage() {
         }}
       />
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-5 sm:py-6">
-        {/* Responsive Hero Banner */}
-        <section className="mb-6 rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-blue-600 p-5 sm:p-7 text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+      <main className="mx-auto max-w-7xl px-3 sm:px-6 py-4 sm:py-6">
+        {/* Hero compacto en teléfono (deja ver productos arriba del pliegue) y amplio en escritorio */}
+        <section className="mb-4 sm:mb-6 rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-blue-600 p-4 sm:p-7 text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-[11px] sm:text-xs font-semibold text-blue-100 mb-2.5">
-              ✦ COLECCIÓN WORKSPACE 2026 · STOCK EN TIEMPO REAL
-            </span>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-tight">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="inline-flex rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold text-blue-100">
+                ✦ COLECCIÓN WORKSPACE 2026
+              </span>
+              <span className="md:hidden inline-flex rounded-full bg-blue-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-white">
+                {totalElements} activos · Envío 48h
+              </span>
+            </div>
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-snug">
               Tecnología esencial diseñada para tu productividad diaria
             </h1>
-            <p className="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p className="hidden sm:block mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
               Explora nuestro catálogo verificado con filtros por categoría, rango de precio y disponibilidad instantánea.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:flex gap-3 shrink-0">
-            <div className="rounded-xl border border-white/15 bg-white/10 px-4 sm:px-5 py-3 text-center">
-              <div className="text-xl sm:text-2xl font-extrabold">{totalElements}</div>
+          <div className="hidden md:flex gap-3 shrink-0">
+            <div className="rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-center">
+              <div className="text-2xl font-extrabold">{totalElements}</div>
               <div className="text-[11px] text-slate-200">Productos activos</div>
             </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 px-4 sm:px-5 py-3 text-center">
-              <div className="text-xl sm:text-2xl font-extrabold">48h</div>
+            <div className="rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-center">
+              <div className="text-2xl font-extrabold">48h</div>
               <div className="text-[11px] text-slate-200">Despacho estándar</div>
             </div>
           </div>
         </section>
 
-        {/* Mobile Filter Trigger (< lg) */}
-        <div className="lg:hidden mb-4 flex items-center justify-between gap-2">
+        {/* Barra móvil de Filtros + Ordenamiento (< lg) */}
+        <div className="lg:hidden mb-3.5 grid grid-cols-2 gap-2">
           <Button
             type="button"
             variant="outline"
             size="md"
-            onClick={() => setMobileFiltersOpen((v) => !v)}
-            className="flex-1 sm:flex-none"
+            onClick={() => setMobileFiltersOpen(true)}
+            className="w-full"
           >
             <Filter className="h-4 w-4 text-blue-600" />
-            Filtros
+            <span>Filtros</span>
             {activeFilterCount > 0 && <Badge variant="blue">{activeFilterCount}</Badge>}
           </Button>
-          <div className="flex items-center gap-1.5">
-            <SlidersHorizontal className="h-4 w-4 text-slate-400 hidden xs:block" />
-            <select
-              aria-label="Ordenar productos móvil"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-700"
-            >
-              <option value="fechaCreacion,desc">Más recientes</option>
-              <option value="precio,asc">Menor precio</option>
-              <option value="precio,desc">Mayor precio</option>
-              <option value="nombre,asc">Nombre A–Z</option>
-            </select>
-          </div>
+          <select
+            aria-label="Ordenar productos móvil"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="w-full min-h-[40px] rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700"
+          >
+            <option value="fechaCreacion,desc">Ordenar: Recientes</option>
+            <option value="precio,asc">Precio: Menor a mayor</option>
+            <option value="precio,desc">Precio: Mayor a menor</option>
+            <option value="nombre,asc">Nombre: A–Z</option>
+          </select>
         </div>
 
-        {/* Mobile Collapsible Filters Panel */}
-        {mobileFiltersOpen && (
-          <Card className="lg:hidden mb-5 p-5 border-blue-200">
-            {FiltersContent}
-          </Card>
-        )}
+        {/* Sheet lateral de Filtros en Teléfono/Tablet (solo se monta al abrirse -> 0 IDs duplicados) */}
+        <Sheet
+          open={mobileFiltersOpen}
+          onClose={() => setMobileFiltersOpen(false)}
+          title="Filtrar productos"
+          description="Elige categoría o establece tu rango de precio y pulsa Aplicar."
+        >
+          {renderFilterSections('mobile', true)}
+        </Sheet>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-6 items-start">
-          {/* Desktop Sticky Faceted Sidebar */}
+        <div className="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)] gap-6 items-start">
+          {/* Sidebar fijo en escritorio */}
           <Card className="hidden lg:block p-5 sticky top-28">
-            {FiltersContent}
+            {renderFilterSections('desktop')}
           </Card>
 
-          {/* Product Grid */}
+          {/* Grilla de productos */}
           <div className="min-w-0">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <p className="text-xs sm:text-sm text-slate-600">
                   Mostrando <strong>{productos.length}</strong> de <strong>{totalElements}</strong> productos
                 </p>
                 {isFetching && (
                   <span className="text-xs font-medium text-blue-600 animate-pulse">Actualizando...</span>
                 )}
+                {q && (
+                  <button
+                    type="button"
+                    onClick={() => { setQ(''); setPage(0); setSearchParams({}) }}
+                    className="inline-flex items-center gap-1 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 cursor-pointer"
+                  >
+                    “{q}” <X className="h-3 w-3" />
+                  </button>
+                )}
                 {selectedCatName && (
                   <button
+                    type="button"
                     onClick={() => { setIdCategoria(undefined); setPage(0) }}
                     className="inline-flex items-center gap-1 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 cursor-pointer"
                   >
@@ -308,7 +282,8 @@ export function CatalogPage() {
                 )}
                 {(appliedMin !== undefined || appliedMax !== undefined) && (
                   <button
-                    onClick={() => { setDraftMin(''); setDraftMax(''); setAppliedMin(undefined); setAppliedMax(undefined); setPage(0) }}
+                    type="button"
+                    onClick={() => { setAppliedMin(undefined); setAppliedMax(undefined); setPage(0) }}
                     className="inline-flex items-center gap-1 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 cursor-pointer"
                   >
                     Precio: ${appliedMin ?? 0}–${appliedMax ?? '∞'} <X className="h-3 w-3" />
@@ -333,33 +308,33 @@ export function CatalogPage() {
             </div>
 
             {error && (
-              <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+              <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs sm:text-sm text-red-700">
                 {error}
               </div>
             )}
 
             {initialLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
                 {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <Card key={n} className="h-80 animate-pulse bg-slate-100" />
+                  <Card key={n} className="h-72 sm:h-80 animate-pulse bg-slate-100" />
                 ))}
               </div>
             ) : productos.length === 0 ? (
-              <Card className="p-10 sm:p-12 text-center flex flex-col items-center gap-3">
+              <Card className="p-8 sm:p-12 text-center flex flex-col items-center gap-3">
                 <PackageX className="h-10 w-10 text-slate-400" />
-                <h2 className="text-lg font-bold text-slate-900">No encontramos productos con esos filtros</h2>
-                <p className="text-sm text-slate-500">Prueba ajustando el rango de precio, el buscador o limpiando los filtros activos.</p>
+                <h2 className="text-base sm:text-lg font-bold text-slate-900">No encontramos productos con esos filtros</h2>
+                <p className="text-xs sm:text-sm text-slate-500">Prueba ajustando el rango de precio o limpiando los filtros activos.</p>
                 <Button variant="outline" onClick={limpiarFiltros}>Limpiar filtros</Button>
               </Card>
             ) : (
-              <div className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 transition-opacity duration-200 ${isFetching ? 'opacity-65' : 'opacity-100'}`}>
+              <div className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 transition-opacity duration-200 ${isFetching ? 'opacity-65' : 'opacity-100'}`}>
                 {productos.map((p) => {
                   const agotado = p.stock === 0
                   const badgeVariant = agotado ? 'red' : p.stock <= 5 ? 'amber' : 'green'
                   const stockLabel = agotado ? 'Agotado' : p.stock <= 5 ? `Últimas ${p.stock} uds` : `${p.stock} en stock`
                   return (
                     <Card key={p.idProducto} className="group overflow-hidden flex flex-col hover:shadow-md transition-shadow">
-                      <Link to={`/productos/${p.idProducto}`} className="relative aspect-[4/3] bg-slate-100 flex items-center justify-center overflow-hidden">
+                      <Link to={`/productos/${p.idProducto}`} className="relative aspect-[16/10] sm:aspect-[4/3] bg-slate-100 flex items-center justify-center overflow-hidden">
                         {p.imagenUrl ? (
                           <img
                             src={p.imagenUrl}
@@ -371,18 +346,18 @@ export function CatalogPage() {
                           <span className="text-xs font-semibold text-slate-400">{p.sku}</span>
                         )}
                       </Link>
-                      <div className="p-4 flex flex-col gap-2 flex-1">
+                      <div className="p-3.5 sm:p-4 flex flex-col gap-2 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <Badge variant="blue">{p.categoriaNombre}</Badge>
                           <Badge variant={badgeVariant}>{stockLabel}</Badge>
                         </div>
-                        <Link to={`/productos/${p.idProducto}`} className="font-bold text-slate-900 hover:text-blue-600 line-clamp-2">
+                        <Link to={`/productos/${p.idProducto}`} className="font-bold text-sm sm:text-base text-slate-900 hover:text-blue-600 line-clamp-2">
                           {p.nombre}
                         </Link>
                         {p.descripcion && <p className="text-xs text-slate-500 line-clamp-2">{p.descripcion}</p>}
-                        <div className="mt-auto pt-3 border-t border-slate-100 flex items-baseline justify-between">
+                        <div className="mt-auto pt-2.5 border-t border-slate-100 flex items-baseline justify-between">
                           <div>
-                            <span className="text-xl font-extrabold text-slate-900">${p.precio.toFixed(2)}</span>
+                            <span className="text-lg sm:text-xl font-extrabold text-slate-900">${p.precio.toFixed(2)}</span>
                             <span className="ml-1 text-[11px] text-slate-500">IVA incl.</span>
                           </div>
                           <Link to={`/productos/${p.idProducto}`} className="text-xs font-semibold text-blue-600 inline-flex items-center gap-1 hover:underline">

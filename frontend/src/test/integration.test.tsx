@@ -194,8 +194,15 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
     const minInput = screen.getByLabelText(/Precio mínimo/i)
     const maxInput = screen.getByLabelText(/Precio máximo/i)
 
-    // Escribir en rango de precio NO debe disparar recargas automáticas
+    // Escribir o pulsar sugerencias rápidas en rango de precio NO debe disparar recargas automáticas
+    await user.click(screen.getByRole('button', { name: /\$80 – \$180/i }))
+    expect(minInput).toHaveValue('80')
+    expect(maxInput).toHaveValue('180')
+    expect(api.getProductos).toHaveBeenCalledTimes(1)
+
+    await user.clear(minInput)
     await user.type(minInput, '200')
+    await user.clear(maxInput)
     await user.type(maxInput, '100')
     expect(api.getProductos).toHaveBeenCalledTimes(1)
 

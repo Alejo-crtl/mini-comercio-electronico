@@ -33,22 +33,22 @@ export function Navbar({
   }
 
   return (
-    <header className="sticky top-0 z-40">
-      <div className="bg-slate-900 px-4 sm:px-6 py-2 text-[11px] sm:text-xs text-slate-200 flex items-center justify-between gap-2">
-        <span className="truncate">
-          <strong className="text-blue-400">NexoShop Pro</strong> — Envío estándar 48h · Precios con IVA · Stock real
+    <header className="sticky top-0 z-40 w-full">
+      <div className="bg-slate-900 px-3 sm:px-6 py-1.5 text-[11px] sm:text-xs text-slate-200 flex items-center justify-between gap-2">
+        <span className="truncate min-w-0">
+          <strong className="text-blue-400">NexoShop Pro</strong> — Envío 48h · Precios con IVA · Stock real
         </span>
         <span className="hidden md:inline shrink-0 text-slate-400">React + Spring Boot + PostgreSQL</span>
       </div>
 
       <div className="border-b border-slate-200 bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2 font-extrabold text-base sm:text-lg text-slate-900 tracking-tight shrink-0">
-            <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm">
+            <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm text-sm sm:text-base">
               N
             </span>
             <span>NexoShop</span>
-            <Badge variant="blue" className="hidden md:inline-flex">v3.0</Badge>
+            <Badge variant="blue" className="hidden lg:inline-flex">v3.0</Badge>
           </Link>
 
           {/* Desktop Search */}
@@ -80,10 +80,10 @@ export function Navbar({
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link to="/carrito">
-              <Button variant="outline" size="md" aria-label="Ver carrito de compras" className="px-2.5 sm:px-3.5">
+              <Button variant="outline" size="sm" aria-label="Ver carrito de compras" className="px-2.5 sm:px-3.5 sm:min-h-[40px]">
                 <ShoppingCart className="h-4 w-4" />
-                <span className="hidden sm:inline">Carrito</span>
-                <Badge variant="dark" className="px-2 py-0 text-[11px]">{carrito.totalUnidades}</Badge>
+                <span className="hidden sm:inline text-sm">Carrito</span>
+                <Badge variant="dark" className="px-1.5 py-0 text-[11px]">{carrito.totalUnidades}</Badge>
               </Button>
             </Link>
 
@@ -91,28 +91,28 @@ export function Navbar({
               <div className="flex items-center gap-1 sm:gap-1.5">
                 {user.rol === 'ADMIN' ? (
                   <Link to="/admin">
-                    <Button variant="secondary" size="md" className="px-2.5 sm:px-3.5">
+                    <Button variant="secondary" size="sm" className="px-2.5 sm:px-3.5 sm:min-h-[40px]">
                       <ShieldCheck className="h-4 w-4" />
-                      <span className="hidden sm:inline">Admin</span>
+                      <span className="hidden sm:inline text-sm">Admin</span>
                     </Button>
                   </Link>
                 ) : (
                   <Link to="/mis-ordenes">
-                    <Button variant="outline" size="md" className="px-2.5 sm:px-3.5">
+                    <Button variant="outline" size="sm" className="px-2.5 sm:px-3.5 sm:min-h-[40px]">
                       <Package className="h-4 w-4" />
-                      <span className="hidden sm:inline">Órdenes</span>
+                      <span className="hidden sm:inline text-sm">Órdenes</span>
                     </Button>
                   </Link>
                 )}
-                <Button variant="ghost" size="md" onClick={logout} title="Cerrar sesión" aria-label="Cerrar sesión" className="px-2">
+                <Button variant="ghost" size="sm" onClick={logout} title="Cerrar sesión" aria-label="Cerrar sesión" className="px-2 sm:min-h-[40px]">
                   <LogOut className="h-4 w-4" />
                 </Button>
               </div>
             ) : (
               <Link to="/login">
-                <Button variant="secondary" size="md" className="px-3 sm:px-4">
+                <Button variant="secondary" size="sm" className="px-2.5 sm:px-4 sm:min-h-[40px]">
                   <User className="h-4 w-4" />
-                  <span className="hidden xs:inline sm:inline">Cuenta</span>
+                  <span className="text-xs sm:text-sm">Cuenta</span>
                 </Button>
               </Link>
             )}
@@ -120,7 +120,7 @@ export function Navbar({
         </div>
 
         {/* Mobile Search Bar (< md) */}
-        <div className="md:hidden border-t border-slate-100 px-4 py-2 bg-slate-50/80">
+        <div className="md:hidden border-t border-slate-100 px-3 py-2 bg-slate-50">
           <form
             onSubmit={handleSubmit}
             className="flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 focus-within:border-blue-600"
@@ -132,16 +132,20 @@ export function Navbar({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar productos o SKU..."
               aria-label="Buscar productos móvil"
-              className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
-            {query && (
+            {query ? (
               <button
                 type="button"
                 aria-label="Limpiar búsqueda móvil"
                 onClick={() => { setQuery(''); triggerSearch('') }}
-                className="text-slate-400 hover:text-slate-700 ml-1 cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 ml-1.5 cursor-pointer"
               >
                 <X className="h-4 w-4" />
+              </button>
+            ) : (
+              <button type="submit" className="text-xs font-bold text-blue-600 ml-2 shrink-0 cursor-pointer">
+                Buscar
               </button>
             )}
           </form>
