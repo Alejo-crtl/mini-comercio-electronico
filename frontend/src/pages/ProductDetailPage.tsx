@@ -73,23 +73,23 @@ export function ProductDetailPage() {
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed">{producto.descripcion || 'Sin descripción adicional.'}</p>
 
-                  {/* Quantity & CTA */}
-                  <div className="flex items-center gap-3 pt-2">
-                    <div className="inline-flex items-center rounded-lg border border-slate-300 bg-white">
+                  {/* Quantity & CTA (fully responsive) */}
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                    <div className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white self-start sm:self-auto">
                       <button
                         type="button"
                         disabled={cantidad <= 1 || producto.stock === 0}
                         onClick={() => setCantidad((c) => Math.max(1, c - 1))}
-                        className="px-3 py-2 font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
+                        className="px-3.5 py-2.5 font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
                       >
                         −
                       </button>
-                      <span className="px-4 py-2 text-sm font-bold border-x border-slate-200">{cantidad}</span>
+                      <span className="px-4 py-2.5 text-sm font-bold border-x border-slate-200">{cantidad}</span>
                       <button
                         type="button"
                         disabled={cantidad >= producto.stock || producto.stock === 0}
                         onClick={() => setCantidad((c) => Math.min(producto.stock, c + 1))}
-                        className="px-3 py-2 font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
+                        className="px-3.5 py-2.5 font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
                       >
                         +
                       </button>
@@ -112,7 +112,7 @@ export function ProductDetailPage() {
                     </Button>
                   </Link>
 
-                  <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-xs text-slate-600">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-xs text-slate-600">
                     <div className="flex items-center gap-1.5"><Truck className="h-4 w-4 text-blue-600" /> Envío 48h</div>
                     <div className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-blue-600" /> Garantía 24m</div>
                     <div className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-blue-600" /> Precio congelado</div>

@@ -19,14 +19,14 @@ export function CartPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
-      <main className="mx-auto max-w-6xl px-6 py-8">
-        {/* Stepper */}
-        <div className="mb-8 flex items-center justify-center gap-3 text-xs sm:text-sm">
-          <span className="font-bold text-blue-600 flex items-center gap-1.5"><Badge variant="blue">1</Badge> Carrito</span>
-          <span className="h-0.5 w-10 bg-slate-300" />
-          <span className="text-slate-500 flex items-center gap-1.5"><Badge variant="slate">2</Badge> Envío y Revisión</span>
-          <span className="h-0.5 w-10 bg-slate-300" />
-          <span className="text-slate-500 flex items-center gap-1.5"><Badge variant="slate">3</Badge> Confirmación</span>
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
+        {/* Responsive Stepper */}
+        <div className="mb-6 sm:mb-8 flex items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-sm">
+          <span className="font-bold text-blue-600 flex items-center gap-1"><Badge variant="blue">1</Badge> Carrito</span>
+          <span className="h-0.5 w-6 sm:w-10 bg-slate-300" />
+          <span className="text-slate-500 flex items-center gap-1"><Badge variant="slate">2</Badge> Envío</span>
+          <span className="h-0.5 w-6 sm:w-10 bg-slate-300" />
+          <span className="text-slate-500 flex items-center gap-1"><Badge variant="slate">3</Badge> Confirmación</span>
         </div>
 
         <div className="mb-6 flex items-center justify-between">

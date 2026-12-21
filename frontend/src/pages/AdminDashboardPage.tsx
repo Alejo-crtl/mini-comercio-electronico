@@ -132,41 +132,46 @@ export function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen grid grid-cols-1 md:grid-cols-[248px_1fr] bg-slate-50">
-      {/* Dark Admin Sidebar */}
-      <aside className="bg-slate-900 text-slate-200 p-5 flex flex-col justify-between">
+    <div className="min-h-screen flex flex-col md:grid md:grid-cols-[248px_1fr] bg-slate-50">
+      {/* Dark Admin Sidebar (compact horizontal bar on mobile, full sidebar on md+) */}
+      <aside className="bg-slate-900 text-slate-200 p-4 md:p-5 flex flex-col justify-between gap-4">
         <div>
-          <Link to="/" className="flex items-center gap-2.5 font-extrabold text-white text-lg mb-8">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm">N</span>
-            <div>
-              NexoShop
-              <div className="text-[11px] font-normal text-slate-400">Panel Administrativo</div>
-            </div>
-          </Link>
+          <div className="flex items-center justify-between mb-4 md:mb-8">
+            <Link to="/" className="flex items-center gap-2.5 font-extrabold text-white text-base md:text-lg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm">N</span>
+              <div>
+                NexoShop
+                <div className="text-[11px] font-normal text-slate-400">Panel Administrativo</div>
+              </div>
+            </Link>
+            <button onClick={logout} title="Cerrar sesión" className="md:hidden p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer">
+              <LogOut className="h-4 w-4" />
+            </button>
+          </div>
 
-          <nav className="flex flex-col gap-1.5 text-sm">
+          <nav className="grid grid-cols-3 md:flex md:flex-col gap-1.5 text-xs md:text-sm">
             <button
               onClick={() => setSection('productos')}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 font-semibold cursor-pointer ${section === 'productos' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
+              className={`flex items-center justify-center md:justify-start gap-2 rounded-lg px-3 py-2.5 font-semibold cursor-pointer ${section === 'productos' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
             >
-              <Package className="h-4 w-4" /> Productos
+              <Package className="h-4 w-4 shrink-0" /> <span>Productos</span>
             </button>
             <button
               onClick={() => setSection('ordenes')}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 font-semibold cursor-pointer ${section === 'ordenes' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
+              className={`flex items-center justify-center md:justify-start gap-2 rounded-lg px-3 py-2.5 font-semibold cursor-pointer ${section === 'ordenes' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
             >
-              <ShoppingBag className="h-4 w-4" /> Órdenes
+              <ShoppingBag className="h-4 w-4 shrink-0" /> <span>Órdenes</span>
             </button>
             <button
               onClick={() => setSection('clientes')}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 font-semibold cursor-pointer ${section === 'clientes' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
+              className={`flex items-center justify-center md:justify-start gap-2 rounded-lg px-3 py-2.5 font-semibold cursor-pointer ${section === 'clientes' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
             >
-              <Users className="h-4 w-4" /> Clientes
+              <Users className="h-4 w-4 shrink-0" /> <span>Clientes</span>
             </button>
           </nav>
         </div>
 
-        <div className="border-t border-slate-800 pt-4 flex items-center justify-between text-xs">
+        <div className="hidden md:flex border-t border-slate-800 pt-4 items-center justify-between text-xs">
           <div>
             <div className="font-bold text-white">{user?.nombreCompleto}</div>
             <div className="text-slate-400">Rol: {user?.rol}</div>
@@ -178,7 +183,7 @@ export function AdminDashboardPage() {
       </aside>
 
       {/* Main Content */}
-      <main className="p-6 md:p-8 flex flex-col gap-6">
+      <main className="p-4 sm:p-6 md:p-8 flex flex-col gap-6 min-w-0">
         {section === 'productos' && (
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">

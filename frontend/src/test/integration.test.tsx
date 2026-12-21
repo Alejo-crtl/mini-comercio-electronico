@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { StoreProvider } from '../context/StoreContext'
 import { AppRoutes } from '../App'
 import { api } from '../lib/api'
+import { loginSchema, registerSchema, productoSchema, checkoutManualDirSchema } from '../lib/schemas'
 import type { CarritoResponse, CategoriaResponse, InventarioKpiResponse, OrdenResponse, ProductoResponse } from '../types/api'
 
 vi.mock('../lib/api', () => ({
@@ -54,9 +55,9 @@ const mockProductos: ProductoResponse[] = [
     nombre: 'Auriculares Inalámbricos Studio Pro',
     descripcion: 'Cancelación activa de ruido híbrida.',
     precio: 189.0,
-    stock: 14,
-    estadoStock: 'DISPONIBLE',
-    imagenUrl: '',
+    stock: 3,
+    estadoStock: 'STOCK_BAJO',
+    imagenUrl: '/images/auriculares-studio-pro.png',
     activo: true,
     fechaCreacion: '2026-12-01T10:00:00',
   },
@@ -70,7 +71,7 @@ const mockProductos: ProductoResponse[] = [
     precio: 85.0,
     stock: 0,
     estadoStock: 'AGOTADO',
-    imagenUrl: '',
+    imagenUrl: '/images/mochila-urbana-16.png',
     activo: true,
     fechaCreacion: '2026-12-01T10:00:00',
   },
@@ -130,6 +131,45 @@ beforeEach(() => {
   })
 })
 
+describe('Pruebas Unitarias de Esquemas Zod (Validaciones)', () => {
+  it('Valida reglas de negocio RN-01, RN-02, RN-03 en esquemas Zod', () => {
+    expect(loginSchema.safeParse({ correo: 'malo', password: '' }).success).toBe(false)
+    expect(loginSchema.safeParse({ correo: 'ok@dominio.com', password: '123' }).success).toBe(true)
+
+    expect(
+      registerSchema.safeParse({
+        nombreCompleto: 'Ana Torres',
+        correo: 'ana@correo.com',
+        password: 'Password123',
+        confirmarPassword: 'Password123',
+      }).success
+    ).toBe(true)
+
+    expect(
+      productoSchema.safeParse({
+        idCategoria: 1,
+        sku: 'TST-001',
+        nombre: 'Producto Test',
+        precio: 0,
+        stock: 5,
+      }).success
+    ).toBe(false)
+
+    expect(
+      productoSchema.safeParse({
+        idCategoria: 1,
+        sku: 'TST-001',
+        nombre: 'Producto Test',
+        precio: 50,
+        stock: -1,
+      }).success
+    ).toBe(false)
+
+    expect(checkoutManualDirSchema.safeParse({ direccionEntregaManual: 'Corta' }).success).toBe(false)
+    expect(checkoutManualDirSchema.safeParse({ direccionEntregaManual: 'Calle 45 #12-30, Bogotá' }).success).toBe(true)
+  })
+})
+
 describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', () => {
   it('1. Carga el catálogo desde la API, bloquea productos agotados y agrega disponible al carrito visitante', async () => {
     const user = userEvent.setup()
@@ -138,17 +178,62 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
     expect(await screen.findByText('Auriculares Inalámbricos Studio Pro')).toBeInTheDocument()
     expect(screen.getByText('Mochila Urbana Impermeable 16"')).toBeInTheDocument()
 
-    const sinExistenciasBtn = screen.getByRole('button', { name: /Sin existencias/i })
-    expect(sinExistenciasBtn).toBeDisabled()
+    expect(screen.getByRole('button', { name: /Sin existencias/i })).toBeDisabled()
 
-    const addBtn = screen.getByRole('button', { name: /Agregar al carrito/i })
-    await user.click(addBtn)
-
-    // Verifica que el contador del carrito en la navbar subió a 1
+    await user.click(screen.getByRole('button', { name: /Agregar al carrito/i }))
     expect(screen.getByRole('button', { name: /Ver carrito de compras/i })).toHaveTextContent('1')
   })
 
-  it('2. Valida correo inválido con Zod en Login antes de llamar a la API y autentica exitosamente', async () => {
+  it('2. Filtro de rango de precio NO recarga al escribir, valida mín > máx y solo consulta al pulsar Aplicar rango', async () => {
+    const user = userEvent.setup()
+    renderAt(['/'])
+
+    expect(await screen.findByText('Auriculares Inalámbricos Studio Pro')).toBeInTheDocument()
+    expect(api.getProductos).toHaveBeenCalledTimes(1)
+
+    const minInput = screen.getByLabelText(/Precio mínimo/i)
+    const maxInput = screen.getByLabelText(/Precio máximo/i)
+
+    // Escribir en rango de precio NO debe disparar recargas automáticas
+    await user.type(minInput, '200')
+    await user.type(maxInput, '100')
+    expect(api.getProductos).toHaveBeenCalledTimes(1)
+
+    // Al aplicar con min > max muestra error inline y no consulta API
+    await user.click(screen.getByRole('button', { name: /Aplicar rango/i }))
+    expect(await screen.findByText(/El precio mínimo no puede ser mayor que el máximo/i)).toBeInTheDocument()
+    expect(api.getProductos).toHaveBeenCalledTimes(1)
+
+    // Corregir a rango válido y aplicar -> ahora sí llama a la API una sola vez con precioMin y precioMax
+    await user.clear(minInput)
+    await user.type(minInput, '50')
+    await user.clear(maxInput)
+    await user.type(maxInput, '200')
+    await user.click(screen.getByRole('button', { name: /Aplicar rango/i }))
+
+    await waitFor(() => {
+      expect(api.getProductos).toHaveBeenCalledTimes(2)
+      expect(api.getProductos).toHaveBeenLastCalledWith(
+        expect.objectContaining({ precioMin: 50, precioMax: 200 })
+      )
+    })
+    expect(await screen.findByText(/Precio: \$50–\$200/i)).toBeInTheDocument()
+  })
+
+  it('3. Permite filtrar por categoría desde el sidebar y limpiar filtros', async () => {
+    const user = userEvent.setup()
+    renderAt(['/'])
+
+    expect(await screen.findByText('Auriculares Inalámbricos Studio Pro')).toBeInTheDocument()
+    const audioBtns = screen.getAllByRole('button', { name: /Audio/i })
+    await user.click(audioBtns[0])
+
+    await waitFor(() => {
+      expect(api.getProductos).toHaveBeenLastCalledWith(expect.objectContaining({ idCategoria: 1 }))
+    })
+  })
+
+  it('4. Valida correo inválido con Zod en Login antes de llamar a la API y autentica exitosamente', async () => {
     const user = userEvent.setup()
     vi.mocked(api.login).mockResolvedValue({
       token: 'fake-jwt-token',
@@ -178,7 +263,7 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
     })
   })
 
-  it('3. Valida contraseñas no coincidentes con Zod en el formulario de Registro', async () => {
+  it('5. Valida contraseñas no coincidentes con Zod en el formulario de Registro', async () => {
     const user = userEvent.setup()
     renderAt(['/login'])
 
@@ -195,7 +280,24 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
     expect(api.register).not.toHaveBeenCalled()
   })
 
-  it('4. Muestra el Carrito con subtotal, IVA 16% y total estimado para un cliente autenticado', async () => {
+  it('6. Detalle de producto (PDP) limita el selector al stock máximo y agrega cantidad seleccionada', async () => {
+    const user = userEvent.setup()
+    vi.mocked(api.getProductoDetalle).mockResolvedValue(mockProductos[0]) // stock = 3
+
+    renderAt(['/productos/1'])
+    expect(await screen.findByRole('heading', { name: 'Auriculares Inalámbricos Studio Pro' })).toBeInTheDocument()
+
+    const plusBtn = screen.getByRole('button', { name: '+' })
+    await user.click(plusBtn) // 2
+    await user.click(plusBtn) // 3
+    expect(plusBtn).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: /Agregar al carrito/i }))
+    expect(screen.getByRole('button', { name: /Ver carrito de compras/i })).toHaveTextContent('3')
+  })
+
+  it('7. Carrito muestra subtotal, IVA 16%, total y permite eliminar ítems', async () => {
+    const user = userEvent.setup()
     localStorage.setItem(
       'nexoshop_auth',
       JSON.stringify({
@@ -208,16 +310,27 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
       })
     )
     vi.mocked(api.getCarrito).mockResolvedValue(mockCarritoConItem)
+    vi.mocked(api.eliminarItemCarrito).mockResolvedValue({
+      idCarrito: 10,
+      totalUnidades: 0,
+      subtotal: 0,
+      impuestos: 0,
+      total: 0,
+      listoParaCheckout: false,
+      items: [],
+    })
 
     renderAt(['/carrito'])
 
     expect(await screen.findByText('Auriculares Inalámbricos Studio Pro')).toBeInTheDocument()
     expect(screen.getByText('$60.48')).toBeInTheDocument()
     expect(screen.getByText('$438.48')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Proceder al checkout/i })).toBeEnabled()
+
+    await user.click(screen.getByRole('button', { name: /Eliminar Auriculares Inalámbricos Studio Pro/i }))
+    expect(await screen.findByText(/Tu carrito está vacío/i)).toBeInTheDocument()
   })
 
-  it('5. Confirma una orden en Checkout y muestra el comprobante ORD-2026-0001 en estado PENDIENTE', async () => {
+  it('8. Confirma una orden en Checkout y muestra el comprobante ORD-2026-0001 en estado PENDIENTE', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       'nexoshop_auth',
@@ -268,8 +381,8 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
     expect(api.checkout).toHaveBeenCalledWith({ idDireccion: 1 })
   })
 
-  it('6. Protege /admin con RBAC (bloquea a CLIENTE y permite acceso a ADMIN con KPIs y CRUD)', async () => {
-    // 6a. Cliente intenta entrar a /admin -> redirigido a catálogo
+  it('9. Protege /admin con RBAC y valida formulario CRUD de productos con Zod en el Sheet', async () => {
+    const user = userEvent.setup()
     localStorage.setItem(
       'nexoshop_auth',
       JSON.stringify({
@@ -285,7 +398,6 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
     expect(await screen.findByText(/Tecnología esencial diseñada/i)).toBeInTheDocument()
     unmount()
 
-    // 6b. Admin entra a /admin -> ve KPIs y productos
     localStorage.setItem(
       'nexoshop_auth',
       JSON.stringify({
@@ -301,10 +413,10 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
       totalProductos: 2,
       activos: 2,
       inactivos: 0,
-      stockBajo: 0,
+      stockBajo: 1,
       agotados: 1,
-      unidadesTotales: 14,
-      valorInventario: 2646,
+      unidadesTotales: 3,
+      valorInventario: 567,
     }
     vi.mocked(api.getProductosAdmin).mockResolvedValue({
       content: mockProductos,
@@ -317,6 +429,13 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
 
     renderAt(['/admin'])
     expect(await screen.findByText('Gestión de Productos e Inventario')).toBeInTheDocument()
-    expect(await screen.findByText('$2646.00')).toBeInTheDocument()
+    expect(await screen.findByText('$567.00')).toBeInTheDocument()
+
+    // Abrir Sheet de Nuevo Producto y verificar validación Zod de campos vacíos / precio <= 0
+    await user.click(screen.getByRole('button', { name: /Nuevo producto/i }))
+    await user.click(screen.getByRole('button', { name: /Guardar producto/i }))
+
+    expect(await screen.findByText(/El precio unitario debe ser estrictamente mayor a 0.00/i)).toBeInTheDocument()
+    expect(api.crearProducto).not.toHaveBeenCalled()
   })
 })
