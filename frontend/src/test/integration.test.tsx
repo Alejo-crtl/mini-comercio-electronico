@@ -19,6 +19,10 @@ vi.mock('../lib/api', () => ({
     createDireccion: vi.fn(),
     getClientesAdmin: vi.fn(),
     getCategorias: vi.fn(),
+    getCategoriasAdmin: vi.fn(),
+    crearCategoria: vi.fn(),
+    editarCategoria: vi.fn(),
+    cambiarEstadoCategoria: vi.fn(),
     getProductos: vi.fn(),
     getProductoDetalle: vi.fn(),
     getProductosAdmin: vi.fn(),
@@ -38,6 +42,10 @@ vi.mock('../lib/api', () => ({
     getOrdenDetalle: vi.fn(),
     getOrdenesAdmin: vi.fn(),
     cambiarEstadoOrden: vi.fn(),
+    crearTicketSoporte: vi.fn(),
+    getMisTicketsSoporte: vi.fn(),
+    getTicketsAdmin: vi.fn(),
+    actualizarTicketAdmin: vi.fn(),
   },
 }))
 
@@ -113,6 +121,9 @@ beforeEach(() => {
   vi.clearAllMocks()
   localStorage.clear()
   vi.mocked(api.getCategorias).mockResolvedValue(mockCategorias)
+  vi.mocked(api.getCategoriasAdmin).mockResolvedValue(mockCategorias)
+  vi.mocked(api.getMisTicketsSoporte).mockResolvedValue([])
+  vi.mocked(api.getTicketsAdmin).mockResolvedValue([])
   vi.mocked(api.getProductos).mockResolvedValue({
     content: mockProductos,
     totalElements: 2,
@@ -142,6 +153,7 @@ describe('Pruebas Unitarias de Esquemas Zod (Validaciones)', () => {
         correo: 'ana@correo.com',
         password: 'Password123',
         confirmarPassword: 'Password123',
+        aceptaTerminos: true,
       }).success
     ).toBe(true)
 
@@ -444,5 +456,99 @@ describe('Pruebas de Integración — Mini Comercio Electrónico (Sprint 3)', ()
 
     expect(await screen.findByText(/El precio unitario debe ser estrictamente mayor a 0.00/i)).toBeInTheDocument()
     expect(api.crearProducto).not.toHaveBeenCalled()
+  })
+
+  it('10. Muestra el banner de Cookies, guarda consentimiento y navega a Términos y Condiciones', async () => {
+    const user = userEvent.setup()
+    renderAt(['/terminos'])
+
+    expect(await screen.findByRole('heading', { name: /Términos y Condiciones de Uso y Compra/i })).toBeInTheDocument()
+    expect(screen.getByText(/Tu privacidad y uso de cookies/i)).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /Aceptar todas/i }))
+    await waitFor(() => {
+      expect(screen.queryByText(/Tu privacidad y uso de cookies/i)).not.toBeInTheDocument()
+    })
+    expect(localStorage.getItem('nexoshop_cookie_consent')).toContain('"analitica":true')
+  })
+
+  it('11. Centro de Soporte valida con Zod y radica un ticket devolviendo código TKT', async () => {
+    const user = userEvent.setup()
+    vi.mocked(api.crearTicketSoporte).mockResolvedValue({
+      idTicket: 1,
+      codigoTicket: 'TKT-20261221-AB12CD',
+      nombreContacto: 'Laura Díaz',
+      correoContacto: 'laura@correo.com',
+      categoriaSoporte: 'Envíos y Entregas',
+      codigoOrdenRef: null,
+      asunto: 'Consulta sobre rastreo',
+      mensaje: 'Quisiera conocer el estado del despacho de mi pedido.',
+      estado: 'ABIERTO',
+      respuestaAdmin: null,
+      fechaCreacion: '2026-12-21T18:00:00',
+      fechaActualizacion: '2026-12-21T18:00:00',
+    })
+
+    renderAt(['/soporte'])
+    expect(await screen.findByText(/¿En qué podemos ayudarte hoy?/i)).toBeInTheDocument()
+
+    await user.type(screen.getByLabelText(/Nombre completo/i), 'Laura Díaz')
+    await user.type(screen.getByLabelText(/Correo electrónico/i), 'laura@correo.com')
+    await user.type(screen.getByLabelText(/Asunto/i), 'Consulta sobre rastreo')
+    await user.type(screen.getByLabelText(/Mensaje detallado/i), 'Quisiera conocer el estado del despacho de mi pedido.')
+    await user.click(screen.getByRole('button', { name: /Enviar solicitud de soporte/i }))
+
+    expect(await screen.findByText(/¡Ticket radicado: TKT-20261221-AB12CD!/i)).toBeInTheDocument()
+    expect(api.crearTicketSoporte).toHaveBeenCalledTimes(1)
+  })
+
+  it('12. Panel Admin permite gestionar y crear nuevas categorías desde la pestaña Categorías', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(
+      'nexoshop_auth',
+      JSON.stringify({
+        token: 'jwt-adm',
+        tipo: 'Bearer',
+        idCliente: 1,
+        nombreCompleto: 'Carlos Vega',
+        correo: 'admin@nexoshop.com',
+        rol: 'ADMIN',
+      })
+    )
+    vi.mocked(api.getProductosAdmin).mockResolvedValue({
+      content: mockProductos,
+      totalElements: 2,
+      totalPages: 1,
+      number: 0,
+      size: 20,
+    })
+    vi.mocked(api.getInventarioKpis).mockResolvedValue({
+      totalProductos: 2,
+      activos: 2,
+      inactivos: 0,
+      stockBajo: 1,
+      agotados: 1,
+      unidadesTotales: 3,
+      valorInventario: 567,
+    })
+    vi.mocked(api.crearCategoria).mockResolvedValue({
+      idCategoria: 7,
+      nombre: 'Gaming Pro',
+      slug: 'gaming-pro',
+      activa: true,
+      productosActivos: 0,
+    })
+
+    renderAt(['/admin'])
+    await user.click(await screen.findByRole('button', { name: /Categorías/i }))
+    expect(await screen.findByText('Gestión de Categorías')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /Nueva categoría/i }))
+    await user.type(screen.getByLabelText(/Nombre de la categoría/i), 'Gaming Pro')
+    await user.click(screen.getByRole('button', { name: /Guardar categoría/i }))
+
+    await waitFor(() => {
+      expect(api.crearCategoria).toHaveBeenCalledWith(expect.objectContaining({ nombre: 'Gaming Pro', activa: true }))
+    })
   })
 })

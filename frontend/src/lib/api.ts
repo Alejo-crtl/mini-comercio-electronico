@@ -4,11 +4,13 @@ import type {
   CategoriaResponse,
   DireccionResponse,
   EstadoOrden,
+  EstadoTicket,
   InventarioKpiResponse,
   OrdenResponse,
   PageResponse,
   PerfilResponse,
   ProductoResponse,
+  TicketSoporteResponse,
 } from '../types/api'
 
 const API_BASE = import.meta.env.VITE_API_URL ?? ''
@@ -80,6 +82,13 @@ export const api = {
 
   // Categorías & Productos
   getCategorias: () => request<CategoriaResponse[]>('/api/categorias'),
+  getCategoriasAdmin: () => request<CategoriaResponse[]>('/api/admin/categorias'),
+  crearCategoria: (body: { nombre: string; slug?: string; activa?: boolean }) =>
+    request<CategoriaResponse>('/api/admin/categorias', { method: 'POST', body: JSON.stringify(body) }),
+  editarCategoria: (id: number, body: { nombre: string; slug?: string; activa?: boolean }) =>
+    request<CategoriaResponse>(`/api/admin/categorias/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
+  cambiarEstadoCategoria: (id: number, activa: boolean) =>
+    request<CategoriaResponse>(`/api/admin/categorias/${id}/estado?activa=${activa}`, { method: 'PATCH' }),
   getProductos: (params: { q?: string; idCategoria?: number; precioMin?: number; precioMax?: number; soloEnStock?: boolean; page?: number; size?: number; sort?: string }) => {
     const sp = new URLSearchParams()
     if (params.q) sp.set('q', params.q)
@@ -133,5 +142,23 @@ export const api = {
     request<OrdenResponse>(`/api/admin/ordenes/${idOrden}/estado`, {
       method: 'PATCH',
       body: JSON.stringify({ nuevoEstado, observacion }),
+    }),
+
+  // Soporte al Cliente
+  crearTicketSoporte: (body: {
+    nombreContacto: string
+    correoContacto: string
+    categoriaSoporte: string
+    codigoOrdenRef?: string
+    asunto: string
+    mensaje: string
+  }) => request<TicketSoporteResponse>('/api/soporte/tickets', { method: 'POST', body: JSON.stringify(body) }),
+  getMisTicketsSoporte: () => request<TicketSoporteResponse[]>('/api/soporte/mis-tickets'),
+  getTicketsAdmin: (estado?: EstadoTicket) =>
+    request<TicketSoporteResponse[]>(`/api/admin/soporte/tickets${estado ? `?estado=${estado}` : ''}`),
+  actualizarTicketAdmin: (idTicket: number, body: { estado: EstadoTicket; respuestaAdmin?: string }) =>
+    request<TicketSoporteResponse>(`/api/admin/soporte/tickets/${idTicket}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
     }),
 }

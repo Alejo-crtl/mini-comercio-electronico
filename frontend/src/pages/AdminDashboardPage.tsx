@@ -1,41 +1,61 @@
 import React, { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { Package, ShoppingBag, Users, Plus, Pencil, Trash2, RotateCcw, LogOut, Store } from 'lucide-react'
+import { Package, ShoppingBag, Users, Plus, Pencil, Trash2, RotateCcw, LogOut, Store, FolderTree, Headphones, MessageSquare } from 'lucide-react'
 import { api } from '../lib/api'
-import { productoSchema } from '../lib/schemas'
+import { productoSchema, categoriaSchema } from '../lib/schemas'
 import { useStore } from '../context/StoreContext'
-import type { CategoriaResponse, EstadoOrden, InventarioKpiResponse, OrdenResponse, PerfilResponse, ProductoResponse } from '../types/api'
+import type { CategoriaResponse, EstadoOrden, EstadoTicket, InventarioKpiResponse, OrdenResponse, PerfilResponse, ProductoResponse, TicketSoporteResponse } from '../types/api'
 import { Badge, Button, Card, Sheet } from '../components/ui/Primitives'
 
 export function AdminDashboardPage() {
   const { user, logout, notify } = useStore()
-  const [section, setSection] = useState<'productos' | 'ordenes' | 'clientes'>('productos')
+  const [section, setSection] = useState<'productos' | 'categorias' | 'ordenes' | 'clientes' | 'soporte'>('productos')
 
   const [productos, setProductos] = useState<ProductoResponse[]>([])
   const [categorias, setCategorias] = useState<CategoriaResponse[]>([])
   const [kpis, setKpis] = useState<InventarioKpiResponse | null>(null)
   const [qProd, setQProd] = useState('')
 
+  // Sheet Producto
   const [sheetOpen, setSheetOpen] = useState(false)
   const [editing, setEditing] = useState<ProductoResponse | null>(null)
   const [form, setForm] = useState({ idCategoria: 1, sku: '', nombre: '', descripcion: '', precio: '', stock: '0', imagenUrl: '', activo: true })
   const [formErrors, setFormErrors] = useState<Record<string, string>>({})
 
+  // Sheet Categoría
+  const [catSheetOpen, setCatSheetOpen] = useState(false)
+  const [editingCat, setEditingCat] = useState<CategoriaResponse | null>(null)
+  const [catForm, setCatForm] = useState({ nombre: '', slug: '', activa: true })
+  const [catErrors, setCatErrors] = useState<Record<string, string>>({})
+
+  // Órdenes, Clientes y Soporte
   const [ordenes, setOrdenes] = useState<OrdenResponse[]>([])
   const [clientes, setClientes] = useState<PerfilResponse[]>([])
+  const [tickets, setTickets] = useState<TicketSoporteResponse[]>([])
+  const [ticketEstadoFilter, setTicketEstadoFilter] = useState<EstadoTicket | ''>('')
+  const [replyTicket, setReplyTicket] = useState<TicketSoporteResponse | null>(null)
+  const [replyEstado, setReplyEstado] = useState<EstadoTicket>('RESUELTO')
+  const [replyText, setReplyText] = useState('')
 
   const loadProductos = useCallback(async () => {
     try {
       const [pRes, kRes, cRes] = await Promise.all([
         api.getProductosAdmin(qProd),
         api.getInventarioKpis(),
-        api.getCategorias(),
+        api.getCategoriasAdmin(),
       ])
       setProductos(pRes.content)
       setKpis(kRes)
       setCategorias(cRes)
     } catch {}
   }, [qProd])
+
+  const loadCategorias = useCallback(async () => {
+    try {
+      const cRes = await api.getCategoriasAdmin()
+      setCategorias(cRes)
+    } catch {}
+  }, [])
 
   const loadOrdenes = useCallback(async () => {
     try {
@@ -51,11 +71,20 @@ export function AdminDashboardPage() {
     } catch {}
   }, [])
 
+  const loadTickets = useCallback(async () => {
+    try {
+      const res = await api.getTicketsAdmin(ticketEstadoFilter || undefined)
+      setTickets(res)
+    } catch {}
+  }, [ticketEstadoFilter])
+
   useEffect(() => {
     if (section === 'productos') loadProductos()
+    if (section === 'categorias') loadCategorias()
     if (section === 'ordenes') loadOrdenes()
     if (section === 'clientes') loadClientes()
-  }, [section, loadProductos, loadOrdenes, loadClientes])
+    if (section === 'soporte') loadTickets()
+  }, [section, loadProductos, loadCategorias, loadOrdenes, loadClientes, loadTickets])
 
   const openNew = () => {
     setEditing(null)
@@ -116,6 +145,74 @@ export function AdminDashboardPage() {
     }
   }
 
+  const openNewCat = () => {
+    setEditingCat(null)
+    setCatForm({ nombre: '', slug: '', activa: true })
+    setCatErrors({})
+    setCatSheetOpen(true)
+  }
+
+  const openEditCat = (c: CategoriaResponse) => {
+    setEditingCat(c)
+    setCatForm({ nombre: c.nombre, slug: c.slug, activa: c.activa })
+    setCatErrors({})
+    setCatSheetOpen(true)
+  }
+
+  const handleSaveCategoria = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setCatErrors({})
+    const parsed = categoriaSchema.safeParse(catForm)
+    if (!parsed.success) {
+      const errs: Record<string, string> = {}
+      parsed.error.issues.forEach((i) => { errs[String(i.path[0])] = i.message })
+      setCatErrors(errs)
+      return
+    }
+    try {
+      if (editingCat) {
+        await api.editarCategoria(editingCat.idCategoria, parsed.data)
+        notify('Categoría actualizada correctamente.')
+      } else {
+        await api.crearCategoria(parsed.data)
+        notify('Categoría creada correctamente.')
+      }
+      setCatSheetOpen(false)
+      loadCategorias()
+    } catch (err: unknown) {
+      notify(err instanceof Error ? err.message : 'Error al guardar categoría.', 'error')
+    }
+  }
+
+  const handleToggleCategoria = async (c: CategoriaResponse) => {
+    try {
+      await api.cambiarEstadoCategoria(c.idCategoria, !c.activa)
+      notify(c.activa ? 'Categoría desactivada.' : 'Categoría activada.', 'info')
+      loadCategorias()
+    } catch (err: unknown) {
+      notify(err instanceof Error ? err.message : 'Error al cambiar estado de categoría.', 'error')
+    }
+  }
+
+  const openReplyTicket = (t: TicketSoporteResponse) => {
+    setReplyTicket(t)
+    setReplyEstado(t.estado === 'ABIERTO' ? 'RESUELTO' : t.estado)
+    setReplyText(t.respuestaAdmin ?? '')
+  }
+
+  const handleSaveTicketReply = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!replyTicket) return
+    try {
+      await api.actualizarTicketAdmin(replyTicket.idTicket, { estado: replyEstado, respuestaAdmin: replyText })
+      notify(`Ticket ${replyTicket.codigoTicket} actualizado a ${replyEstado}.`)
+      setReplyTicket(null)
+      loadTickets()
+    } catch (err: unknown) {
+      notify(err instanceof Error ? err.message : 'Error al actualizar ticket.', 'error')
+    }
+  }
+
   const handleEstadoOrden = async (idOrden: number, nuevoEstado: EstadoOrden) => {
     try {
       await api.cambiarEstadoOrden(idOrden, nuevoEstado)
@@ -156,24 +253,36 @@ export function AdminDashboardPage() {
             </div>
           </div>
 
-          <nav className="grid grid-cols-3 md:flex md:flex-col gap-1.5 text-xs md:text-sm">
+          <nav className="flex flex-wrap md:flex-col gap-1.5 text-xs md:text-sm">
             <button
               onClick={() => setSection('productos')}
-              className={`flex items-center justify-center md:justify-start gap-1.5 md:gap-2.5 rounded-lg px-2.5 py-2.5 font-semibold cursor-pointer ${section === 'productos' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
+              className={`flex-1 min-w-[100px] md:flex-none flex items-center justify-center md:justify-start gap-1.5 md:gap-2.5 rounded-lg px-2.5 py-2.5 font-semibold cursor-pointer ${section === 'productos' ? 'bg-blue-600 text-white' : 'bg-slate-800/60 md:bg-transparent hover:bg-slate-800'}`}
             >
               <Package className="h-4 w-4 shrink-0" /> <span>Productos</span>
             </button>
             <button
+              onClick={() => setSection('categorias')}
+              className={`flex-1 min-w-[100px] md:flex-none flex items-center justify-center md:justify-start gap-1.5 md:gap-2.5 rounded-lg px-2.5 py-2.5 font-semibold cursor-pointer ${section === 'categorias' ? 'bg-blue-600 text-white' : 'bg-slate-800/60 md:bg-transparent hover:bg-slate-800'}`}
+            >
+              <FolderTree className="h-4 w-4 shrink-0" /> <span>Categorías</span>
+            </button>
+            <button
               onClick={() => setSection('ordenes')}
-              className={`flex items-center justify-center md:justify-start gap-1.5 md:gap-2.5 rounded-lg px-2.5 py-2.5 font-semibold cursor-pointer ${section === 'ordenes' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
+              className={`flex-1 min-w-[95px] md:flex-none flex items-center justify-center md:justify-start gap-1.5 md:gap-2.5 rounded-lg px-2.5 py-2.5 font-semibold cursor-pointer ${section === 'ordenes' ? 'bg-blue-600 text-white' : 'bg-slate-800/60 md:bg-transparent hover:bg-slate-800'}`}
             >
               <ShoppingBag className="h-4 w-4 shrink-0" /> <span>Órdenes</span>
             </button>
             <button
               onClick={() => setSection('clientes')}
-              className={`flex items-center justify-center md:justify-start gap-1.5 md:gap-2.5 rounded-lg px-2.5 py-2.5 font-semibold cursor-pointer ${section === 'clientes' ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'}`}
+              className={`flex-1 min-w-[95px] md:flex-none flex items-center justify-center md:justify-start gap-1.5 md:gap-2.5 rounded-lg px-2.5 py-2.5 font-semibold cursor-pointer ${section === 'clientes' ? 'bg-blue-600 text-white' : 'bg-slate-800/60 md:bg-transparent hover:bg-slate-800'}`}
             >
               <Users className="h-4 w-4 shrink-0" /> <span>Clientes</span>
+            </button>
+            <button
+              onClick={() => setSection('soporte')}
+              className={`flex-1 min-w-[95px] md:flex-none flex items-center justify-center md:justify-start gap-1.5 md:gap-2.5 rounded-lg px-2.5 py-2.5 font-semibold cursor-pointer ${section === 'soporte' ? 'bg-blue-600 text-white' : 'bg-slate-800/60 md:bg-transparent hover:bg-slate-800'}`}
+            >
+              <Headphones className="h-4 w-4 shrink-0" /> <span>Soporte</span>
             </button>
           </nav>
         </div>
@@ -298,6 +407,136 @@ export function AdminDashboardPage() {
                   </tbody>
                 </table>
               </div>
+            </Card>
+          </>
+        )}
+
+        {section === 'categorias' && (
+          <>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">Gestión de Categorías</h1>
+                <p className="text-xs text-slate-500">Crea, edita o desactiva categorías visibles en el catálogo y filtros de la tienda.</p>
+              </div>
+              <Button variant="primary" onClick={openNewCat} className="w-full sm:w-auto">
+                <Plus className="h-4 w-4" /> Nueva categoría
+              </Button>
+            </div>
+
+            <Card className="overflow-hidden">
+              {/* Tarjetas móvil (< md) */}
+              <div className="md:hidden divide-y divide-slate-100">
+                {categorias.map((c) => (
+                  <div key={c.idCategoria} className="p-4 flex flex-col gap-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-bold text-sm text-slate-900">{c.nombre}</div>
+                        <div className="text-xs text-slate-500">/{c.slug} · {c.productosActivos} prod. activos</div>
+                      </div>
+                      <Badge variant={c.activa ? 'green' : 'slate'}>{c.activa ? 'Activa' : 'Inactiva'}</Badge>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={() => openEditCat(c)} className="flex-1">
+                        <Pencil className="h-3.5 w-3.5" /> Editar
+                      </Button>
+                      <Button variant={c.activa ? 'destructive' : 'outline'} size="sm" onClick={() => handleToggleCategoria(c)}>
+                        {c.activa ? <Trash2 className="h-3.5 w-3.5" /> : <RotateCcw className="h-3.5 w-3.5" />}
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {/* Tabla escritorio (md+) */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                    <tr>
+                      <th className="px-4 py-3">Categoría</th>
+                      <th className="px-4 py-3">Slug URL</th>
+                      <th className="px-4 py-3">Productos Activos</th>
+                      <th className="px-4 py-3">Estado</th>
+                      <th className="px-4 py-3 text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {categorias.map((c) => (
+                      <tr key={c.idCategoria}>
+                        <td className="px-4 py-3 font-bold text-slate-900">{c.nombre}</td>
+                        <td className="px-4 py-3 text-slate-500 font-mono text-xs">/{c.slug}</td>
+                        <td className="px-4 py-3 font-semibold">{c.productosActivos}</td>
+                        <td className="px-4 py-3"><Badge variant={c.activa ? 'green' : 'slate'}>{c.activa ? 'Activa' : 'Inactiva'}</Badge></td>
+                        <td className="px-4 py-3 text-right space-x-1.5">
+                          <Button variant="outline" size="sm" onClick={() => openEditCat(c)}><Pencil className="h-3.5 w-3.5" /> Editar</Button>
+                          <Button variant={c.activa ? 'destructive' : 'outline'} size="sm" onClick={() => handleToggleCategoria(c)}>
+                            {c.activa ? <Trash2 className="h-3.5 w-3.5" /> : <RotateCcw className="h-3.5 w-3.5" />}
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          </>
+        )}
+
+        {section === 'soporte' && (
+          <>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">Tickets de Soporte al Cliente</h1>
+                <p className="text-xs text-slate-500">Atiende solicitudes, consultas de envío y garantías radicadas desde la tienda.</p>
+              </div>
+              <select
+                aria-label="Filtrar tickets por estado"
+                value={ticketEstadoFilter}
+                onChange={(e) => setTicketEstadoFilter(e.target.value as EstadoTicket | '')}
+                className="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700"
+              >
+                <option value="">Todos los estados</option>
+                <option value="ABIERTO">Abierto</option>
+                <option value="EN_PROCESO">En proceso</option>
+                <option value="RESUELTO">Resuelto</option>
+                <option value="CERRADO">Cerrado</option>
+              </select>
+            </div>
+
+            <Card className="overflow-hidden">
+              {tickets.length === 0 ? (
+                <div className="p-8 text-center text-sm text-slate-500">No hay tickets de soporte en este filtro.</div>
+              ) : (
+                <div className="divide-y divide-slate-100">
+                  {tickets.map((t) => (
+                    <div key={t.idTicket} className="p-4 flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-extrabold text-sm text-slate-900">{t.codigoTicket}</span>
+                          <Badge variant="blue">{t.categoriaSoporte}</Badge>
+                          {t.codigoOrdenRef && <Badge variant="slate">Orden: {t.codigoOrdenRef}</Badge>}
+                        </div>
+                        <Badge variant={t.estado === 'RESUELTO' ? 'green' : t.estado === 'ABIERTO' ? 'amber' : t.estado === 'EN_PROCESO' ? 'blue' : 'slate'}>
+                          {t.estado}
+                        </Badge>
+                      </div>
+                      <div className="font-bold text-sm text-slate-800">{t.asunto}</div>
+                      <p className="text-xs text-slate-600">{t.mensaje}</p>
+                      <div className="text-[11px] text-slate-400">
+                        Contacto: <strong className="text-slate-600">{t.nombreContacto}</strong> ({t.correoContacto})
+                      </div>
+                      {t.respuestaAdmin && (
+                        <div className="rounded-lg bg-blue-50 border border-blue-200 p-2.5 text-xs text-blue-900">
+                          <strong>Respuesta registrada:</strong> {t.respuestaAdmin}
+                        </div>
+                      )}
+                      <div className="pt-1">
+                        <Button variant="outline" size="sm" onClick={() => openReplyTicket(t)}>
+                          <MessageSquare className="h-3.5 w-3.5" /> Responder / Cambiar estado
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </Card>
           </>
         )}
@@ -463,6 +702,94 @@ export function AdminDashboardPage() {
             <Button type="button" variant="outline" onClick={() => setSheetOpen(false)}>Cancelar</Button>
           </div>
         </form>
+      </Sheet>
+      <Sheet
+        open={catSheetOpen}
+        onClose={() => setCatSheetOpen(false)}
+        title={editingCat ? `Editar categoría: ${editingCat.nombre}` : 'Nueva Categoría'}
+        description="Si dejas el slug vacío, se generará automáticamente desde el nombre."
+      >
+        <form onSubmit={handleSaveCategoria} noValidate className="flex flex-col gap-3.5">
+          <div>
+            <label htmlFor="cat-nombre" className="text-xs font-semibold text-slate-700">Nombre de la categoría *</label>
+            <input
+              id="cat-nombre"
+              value={catForm.nombre}
+              onChange={(e) => setCatForm({ ...catForm, nombre: e.target.value })}
+              placeholder="Ej. Gaming y Streaming"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            {catErrors.nombre && <p className="text-xs text-red-600 mt-1">{catErrors.nombre}</p>}
+          </div>
+          <div>
+            <label htmlFor="cat-slug" className="text-xs font-semibold text-slate-700">Slug URL (opcional)</label>
+            <input
+              id="cat-slug"
+              value={catForm.slug}
+              onChange={(e) => setCatForm({ ...catForm, slug: e.target.value })}
+              placeholder="Ej. gaming-y-streaming"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-mono focus:border-blue-600 focus:outline-none"
+            />
+          </div>
+          <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
+            <input
+              type="checkbox"
+              checked={catForm.activa}
+              onChange={(e) => setCatForm({ ...catForm, activa: e.target.checked })}
+              className="h-4 w-4 accent-blue-600 cursor-pointer"
+            />
+            Categoría activa y visible en el catálogo
+          </label>
+          <div className="flex gap-2 pt-3">
+            <Button type="submit" variant="primary" className="flex-1">Guardar categoría</Button>
+            <Button type="button" variant="outline" onClick={() => setCatSheetOpen(false)}>Cancelar</Button>
+          </div>
+        </form>
+      </Sheet>
+
+      <Sheet
+        open={Boolean(replyTicket)}
+        onClose={() => setReplyTicket(null)}
+        title={replyTicket ? `Ticket ${replyTicket.codigoTicket}` : 'Responder Ticket'}
+        description={replyTicket ? `${replyTicket.nombreContacto} · ${replyTicket.categoriaSoporte}` : undefined}
+      >
+        {replyTicket && (
+          <form onSubmit={handleSaveTicketReply} className="flex flex-col gap-3.5">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs">
+              <div className="font-bold text-slate-900">{replyTicket.asunto}</div>
+              <p className="text-slate-600 mt-1">{replyTicket.mensaje}</p>
+            </div>
+            <div>
+              <label htmlFor="reply-estado" className="text-xs font-semibold text-slate-700">Estado del ticket</label>
+              <select
+                id="reply-estado"
+                value={replyEstado}
+                onChange={(e) => setReplyEstado(e.target.value as EstadoTicket)}
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
+              >
+                <option value="ABIERTO">ABIERTO</option>
+                <option value="EN_PROCESO">EN_PROCESO</option>
+                <option value="RESUELTO">RESUELTO</option>
+                <option value="CERRADO">CERRADO</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="reply-text" className="text-xs font-semibold text-slate-700">Respuesta al cliente</label>
+              <textarea
+                id="reply-text"
+                rows={4}
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+                placeholder="Escribe la solución o actualización para el cliente..."
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+            <div className="flex gap-2 pt-2">
+              <Button type="submit" variant="primary" className="flex-1">Guardar respuesta</Button>
+              <Button type="button" variant="outline" onClick={() => setReplyTicket(null)}>Cancelar</Button>
+            </div>
+          </form>
+        )}
       </Sheet>
     </div>
   )

@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Trash2, ShoppingBag, ArrowRight, AlertTriangle } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 import { Badge, Button, Card } from '../components/ui/Primitives'
 
 export function CartPage() {
@@ -157,6 +158,7 @@ export function CartPage() {
           </div>
         )}
       </main>
+      <Footer />
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { Package } from 'lucide-react'
 import { api } from '../lib/api'
 import type { EstadoOrden, OrdenResponse } from '../types/api'
 import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 import { Badge, Button, Card } from '../components/ui/Primitives'
 
 const ESTADO_BADGE: Record<EstadoOrden, 'amber' | 'blue' | 'slate' | 'green' | 'red'> = {
@@ -86,6 +87,7 @@ export function MisOrdenesPage() {
           </div>
         )}
       </main>
+      <Footer />
     </div>
   )
 }

@@ -6,6 +6,7 @@ import { checkoutManualDirSchema } from '../lib/schemas'
 import { useStore } from '../context/StoreContext'
 import type { DireccionResponse, OrdenResponse } from '../types/api'
 import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 import { Badge, Button, Card } from '../components/ui/Primitives'
 
 export function CheckoutPage() {
@@ -168,10 +169,17 @@ export function CheckoutPage() {
               <Button variant="primary" size="lg" disabled={submitting || carrito.items.length === 0} onClick={handleConfirm} className="w-full">
                 {submitting ? 'Confirmando orden...' : '✓ Confirmar orden ahora'}
               </Button>
+              <p className="text-[11px] text-slate-500 text-center leading-relaxed">
+                Al confirmar aceptas nuestros{' '}
+                <Link to="/terminos" className="font-semibold text-blue-600 hover:underline">Términos y Condiciones</Link>{' '}
+                y{' '}
+                <Link to="/devoluciones" className="font-semibold text-blue-600 hover:underline">Política de Devoluciones</Link>.
+              </p>
             </Card>
           </div>
         )}
       </main>
+      <Footer />
     </div>
   )
 }

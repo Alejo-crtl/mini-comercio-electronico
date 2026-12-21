@@ -2,7 +2,10 @@ package com.nexoshop.ecommerce;
 
 import com.nexoshop.ecommerce.dto.AuthDtos.*;
 import com.nexoshop.ecommerce.dto.CarritoOrdenDtos.*;
+import com.nexoshop.ecommerce.dto.CatalogoDtos.*;
+import com.nexoshop.ecommerce.dto.SoporteDtos.*;
 import com.nexoshop.ecommerce.entity.EstadoOrden;
+import com.nexoshop.ecommerce.entity.EstadoTicket;
 import com.nexoshop.ecommerce.entity.Producto;
 import com.nexoshop.ecommerce.exception.ApiException;
 import com.nexoshop.ecommerce.repository.ProductoRepository;
@@ -25,6 +28,7 @@ class EcommerceApiIntegrationTest {
     @Autowired private ProductoCategoriaService productoService;
     @Autowired private CarritoService carritoService;
     @Autowired private OrdenService ordenService;
+    @Autowired private SoporteService soporteService;
     @Autowired private ProductoRepository productoRepo;
 
     @Test
@@ -91,5 +95,34 @@ class EcommerceApiIntegrationTest {
                 new java.math.BigDecimal("100"), new java.math.BigDecimal("200"), true, PageRequest.of(0, 12));
         assertTrue(page.getTotalElements() >= 2);
         assertTrue(page.getContent().stream().allMatch(p -> p.stock() > 0));
+    }
+
+    @Test
+    void adminCreaEditaYDesactivaCategoria() {
+        CategoriaResponse creada = productoService.crearCategoria(new CategoriaRequest("Gaming Pro", null, true));
+        assertNotNull(creada.idCategoria());
+        assertEquals("gaming-pro", creada.slug());
+        assertTrue(creada.activa());
+
+        CategoriaResponse editada = productoService.editarCategoria(creada.idCategoria(), new CategoriaRequest("Gaming & Streaming", "gaming-streaming", true));
+        assertEquals("Gaming & Streaming", editada.nombre());
+        assertEquals("gaming-streaming", editada.slug());
+
+        CategoriaResponse inactiva = productoService.cambiarEstadoCategoria(creada.idCategoria(), false);
+        assertFalse(inactiva.activa());
+    }
+
+    @Test
+    void soporteCreaYAdminRespondeTicket() {
+        TicketResponse t = soporteService.crearTicket("sofia.mendoza@correo.com",
+                new CrearTicketRequest("Sofía Mendoza", "sofia.mendoza@correo.com", "Garantía y Devoluciones",
+                        "ORD-2026-001", "Consulta de garantía extendida", "Quisiera confirmar cómo tramitar garantía de 12 meses."));
+        assertTrue(t.codigoTicket().startsWith("TKT-"));
+        assertEquals(EstadoTicket.ABIERTO, t.estado());
+
+        TicketResponse resuelto = soporteService.actualizarTicketAdmin(t.idTicket(),
+                new ActualizarTicketRequest(EstadoTicket.RESUELTO, "Tu producto cuenta con 12 meses de garantía directa."));
+        assertEquals(EstadoTicket.RESUELTO, resuelto.estado());
+        assertTrue(resuelto.respuestaAdmin().contains("12 meses"));
     }
 }

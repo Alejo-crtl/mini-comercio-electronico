@@ -9,7 +9,7 @@ public final class CatalogoDtos {
 
     public record CategoriaRequest(
             @NotBlank @Size(min = 2, max = 80) String nombre,
-            @NotBlank @Size(min = 2, max = 100) String slug,
+            @Size(max = 100) String slug,
             Boolean activa
     ) {}
 

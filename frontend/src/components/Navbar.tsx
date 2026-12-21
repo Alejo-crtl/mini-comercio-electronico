@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Search, ShoppingCart, User, LogOut, ShieldCheck, Package, X } from 'lucide-react'
+import { Search, ShoppingCart, User, LogOut, ShieldCheck, Package, X, Headphones } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import { Badge, Button } from './ui/Primitives'
 
@@ -38,7 +38,12 @@ export function Navbar({
         <span className="truncate min-w-0">
           <strong className="text-blue-400">NexoShop Pro</strong> — Envío 48h · Precios con IVA · Stock real
         </span>
-        <span className="hidden md:inline shrink-0 text-slate-400">React + Spring Boot + PostgreSQL</span>
+        <div className="flex items-center gap-3 shrink-0">
+          <Link to="/soporte" className="inline-flex items-center gap-1 text-blue-300 hover:text-white font-semibold">
+            <Headphones className="h-3.5 w-3.5" /> <span>Soporte</span>
+          </Link>
+          <Link to="/terminos" className="hidden md:inline text-slate-400 hover:text-white">Términos</Link>
+        </div>
       </div>
 
       <div className="border-b border-slate-200 bg-white/95 backdrop-blur-xs">

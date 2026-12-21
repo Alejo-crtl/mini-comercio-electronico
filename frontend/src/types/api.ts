@@ -1,5 +1,21 @@
 export type RolUsuario = 'CLIENTE' | 'ADMIN'
 export type EstadoOrden = 'PENDIENTE' | 'CONFIRMADA' | 'ENVIADA' | 'ENTREGADA' | 'CANCELADA'
+export type EstadoTicket = 'ABIERTO' | 'EN_PROCESO' | 'RESUELTO' | 'CERRADO'
+
+export interface TicketSoporteResponse {
+  idTicket: number
+  codigoTicket: string
+  nombreContacto: string
+  correoContacto: string
+  categoriaSoporte: string
+  codigoOrdenRef?: string | null
+  asunto: string
+  mensaje: string
+  estado: EstadoTicket
+  respuestaAdmin?: string | null
+  fechaCreacion: string
+  fechaActualizacion: string
+}
 
 export interface PageResponse<T> {
   content: T[]

@@ -26,6 +26,7 @@ export function LoginRegisterPage() {
   const [direccionLinea, setDireccionLinea] = useState('')
   const [ciudad, setCiudad] = useState('')
   const [codigoPostal, setCodigoPostal] = useState('')
+  const [aceptaTerminos, setAceptaTerminos] = useState(true)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -56,7 +57,7 @@ export function LoginRegisterPage() {
     }
 
     const parsed = registerSchema.safeParse({
-      nombreCompleto, correo, password, confirmarPassword, telefono, direccionLinea, ciudad, codigoPostal,
+      nombreCompleto, correo, password, confirmarPassword, telefono, direccionLinea, ciudad, codigoPostal, aceptaTerminos,
     })
     if (!parsed.success) {
       const errs: Record<string, string> = {}
@@ -66,7 +67,7 @@ export function LoginRegisterPage() {
     }
     setLoading(true)
     try {
-      const { confirmarPassword: _, ...payload } = parsed.data
+      const { confirmarPassword: _, aceptaTerminos: __, ...payload } = parsed.data
       const auth = await api.register(payload)
       await loginSuccess(auth)
       notify(`Cuenta creada. ¡Bienvenido, ${auth.nombreCompleto}!`)
@@ -238,6 +239,23 @@ export function LoginRegisterPage() {
                     <label htmlFor="codigoPostal" className="text-xs font-semibold text-slate-700">Código Postal</label>
                     <input id="codigoPostal" value={codigoPostal} onChange={(e) => setCodigoPostal(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm" />
                   </div>
+                </div>
+                <div className="pt-1">
+                  <label className="flex items-start gap-2 text-xs text-slate-600 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={aceptaTerminos}
+                      onChange={(e) => setAceptaTerminos(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 accent-blue-600 cursor-pointer shrink-0"
+                    />
+                    <span>
+                      Acepto los{' '}
+                      <Link to="/terminos" className="font-semibold text-blue-600 hover:underline">Términos y Condiciones</Link>{' '}
+                      y la{' '}
+                      <Link to="/privacidad" className="font-semibold text-blue-600 hover:underline">Política de Privacidad</Link>.
+                    </span>
+                  </label>
+                  {fieldErrors.aceptaTerminos && <p className="mt-1 text-xs font-semibold text-red-600">{fieldErrors.aceptaTerminos}</p>}
                 </div>
               </>
             )}

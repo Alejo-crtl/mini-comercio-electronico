@@ -14,9 +14,27 @@ export const registerSchema = z.object({
   direccionLinea: z.string().trim().max(255).optional(),
   ciudad: z.string().trim().max(80).optional(),
   codigoPostal: z.string().trim().max(20).optional(),
+  aceptaTerminos: z.boolean().refine((v) => v === true, {
+    message: 'Debes aceptar los Términos y Condiciones y la Política de Privacidad.',
+  }),
 }).refine((data) => data.password === data.confirmarPassword, {
   message: 'Las contraseñas no coinciden.',
   path: ['confirmarPassword'],
+})
+
+export const categoriaSchema = z.object({
+  nombre: z.string().trim().min(2, 'El nombre de la categoría debe tener al menos 2 caracteres.').max(80),
+  slug: z.string().trim().max(100).optional(),
+  activa: z.boolean().default(true),
+})
+
+export const ticketSoporteSchema = z.object({
+  nombreContacto: z.string().trim().min(3, 'Ingresa tu nombre completo (mínimo 3 caracteres).').max(150),
+  correoContacto: z.string().trim().email('Ingresa un correo electrónico válido.'),
+  categoriaSoporte: z.string().trim().min(3, 'Selecciona una categoría de consulta.').max(50),
+  codigoOrdenRef: z.string().trim().max(40).optional(),
+  asunto: z.string().trim().min(4, 'Escribe un asunto claro (mínimo 4 caracteres).').max(180),
+  mensaje: z.string().trim().min(10, 'Describe tu solicitud con al menos 10 caracteres.').max(2000),
 })
 
 export const productoSchema = z.object({

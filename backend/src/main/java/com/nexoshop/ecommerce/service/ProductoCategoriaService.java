@@ -31,17 +31,64 @@ public class ProductoCategoriaService {
                 .toList();
     }
 
+    public List<CategoriaResponse> listarTodasCategoriasAdmin() {
+        return categoriaRepo.findAllByOrderByNombreAsc().stream()
+                .map(c -> new CategoriaResponse(c.getIdCategoria(), c.getNombre(), c.getSlug(), c.getActiva(),
+                        productoRepo.countByCategoriaIdCategoriaAndActivoTrue(c.getIdCategoria())))
+                .toList();
+    }
+
     @Transactional
     public CategoriaResponse crearCategoria(CategoriaRequest req) {
-        if (categoriaRepo.existsByNombreIgnoreCase(req.nombre()) || categoriaRepo.existsBySlugIgnoreCase(req.slug())) {
+        String nombre = req.nombre().trim();
+        String slug = normalizarSlug(req.slug() != null && !req.slug().isBlank() ? req.slug() : nombre);
+        if (categoriaRepo.existsByNombreIgnoreCase(nombre) || categoriaRepo.existsBySlugIgnoreCase(slug)) {
             throw new ApiException(HttpStatus.CONFLICT, "MSG-CAT", "Ya existe una categoría con ese nombre o slug.");
         }
         Categoria c = new Categoria();
-        c.setNombre(req.nombre().trim());
-        c.setSlug(req.slug().trim().toLowerCase());
+        c.setNombre(nombre);
+        c.setSlug(slug);
         c.setActiva(req.activa() == null || req.activa());
         c = categoriaRepo.save(c);
         return new CategoriaResponse(c.getIdCategoria(), c.getNombre(), c.getSlug(), c.getActiva(), 0);
+    }
+
+    @Transactional
+    public CategoriaResponse editarCategoria(Long idCategoria, CategoriaRequest req) {
+        Categoria c = categoriaRepo.findById(idCategoria)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "MSG-404", "Categoría no encontrada."));
+        String nombre = req.nombre().trim();
+        String slug = normalizarSlug(req.slug() != null && !req.slug().isBlank() ? req.slug() : nombre);
+        if (categoriaRepo.existsByNombreIgnoreCaseAndIdCategoriaNot(nombre, idCategoria)
+                || categoriaRepo.existsBySlugIgnoreCaseAndIdCategoriaNot(slug, idCategoria)) {
+            throw new ApiException(HttpStatus.CONFLICT, "MSG-CAT", "Ya existe otra categoría con ese nombre o slug.");
+        }
+        c.setNombre(nombre);
+        c.setSlug(slug);
+        if (req.activa() != null) {
+            c.setActiva(req.activa());
+        }
+        c = categoriaRepo.save(c);
+        return new CategoriaResponse(c.getIdCategoria(), c.getNombre(), c.getSlug(), c.getActiva(),
+                productoRepo.countByCategoriaIdCategoriaAndActivoTrue(c.getIdCategoria()));
+    }
+
+    @Transactional
+    public CategoriaResponse cambiarEstadoCategoria(Long idCategoria, boolean activa) {
+        Categoria c = categoriaRepo.findById(idCategoria)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "MSG-404", "Categoría no encontrada."));
+        c.setActiva(activa);
+        c = categoriaRepo.save(c);
+        return new CategoriaResponse(c.getIdCategoria(), c.getNombre(), c.getSlug(), c.getActiva(),
+                productoRepo.countByCategoriaIdCategoriaAndActivoTrue(c.getIdCategoria()));
+    }
+
+    private String normalizarSlug(String raw) {
+        String normalized = java.text.Normalizer.normalize(raw.trim().toLowerCase(), java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("^-+|-+$", "");
+        return normalized.isEmpty() ? "categoria" : normalized;
     }
 
     public Page<ProductoResponse> buscarCatalogo(boolean soloActivos, String q, Long idCategoria,

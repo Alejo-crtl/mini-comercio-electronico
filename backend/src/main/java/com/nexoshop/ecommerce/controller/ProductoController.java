@@ -95,10 +95,31 @@ public class ProductoController {
         return ResponseEntity.ok(service.cambiarEstadoActivo(idProducto, true));
     }
 
+    @GetMapping("/api/admin/categorias")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "[ADMIN] Listar todas las categorías (activas e inactivas)")
+    public ResponseEntity<List<CategoriaResponse>> listarCategoriasAdmin() {
+        return ResponseEntity.ok(service.listarTodasCategoriasAdmin());
+    }
+
     @PostMapping("/api/admin/categorias")
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "[ADMIN] Crear nueva categoría")
     public ResponseEntity<CategoriaResponse> crearCategoria(@Valid @RequestBody CategoriaRequest req) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.crearCategoria(req));
+    }
+
+    @PutMapping("/api/admin/categorias/{idCategoria}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "[ADMIN] Editar nombre, slug o estado de una categoría")
+    public ResponseEntity<CategoriaResponse> editarCategoria(@PathVariable Long idCategoria, @Valid @RequestBody CategoriaRequest req) {
+        return ResponseEntity.ok(service.editarCategoria(idCategoria, req));
+    }
+
+    @PatchMapping("/api/admin/categorias/{idCategoria}/estado")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "[ADMIN] Activar o desactivar categoría")
+    public ResponseEntity<CategoriaResponse> cambiarEstadoCategoria(@PathVariable Long idCategoria, @RequestParam boolean activa) {
+        return ResponseEntity.ok(service.cambiarEstadoCategoria(idCategoria, activa));
     }
 }

@@ -5,6 +5,7 @@ import { api } from '../lib/api'
 import { useStore } from '../context/StoreContext'
 import type { ProductoResponse } from '../types/api'
 import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 import { Badge, Button, Card } from '../components/ui/Primitives'
 
 export function ProductDetailPage() {
@@ -125,6 +126,7 @@ export function ProductDetailPage() {
           </>
         )}
       </main>
+      <Footer />
     </div>
   )
 }

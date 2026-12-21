@@ -1,10 +1,11 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ShoppingCart, Filter, SlidersHorizontal, ArrowRight, PackageX, X } from 'lucide-react'
+import { ShoppingCart, Filter, SlidersHorizontal, ArrowRight, PackageX, X, Heart } from 'lucide-react'
 import { api } from '../lib/api'
 import { useStore } from '../context/StoreContext'
 import type { CategoriaResponse, ProductoResponse } from '../types/api'
 import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 import { PriceRangeFilter } from '../components/PriceRangeFilter'
 import { Badge, Button, Card, Sheet } from '../components/ui/Primitives'
 
@@ -18,6 +19,15 @@ export function CatalogPage() {
   const [appliedMin, setAppliedMin] = useState<number | undefined>(undefined)
   const [appliedMax, setAppliedMax] = useState<number | undefined>(undefined)
   const [soloEnStock, setSoloEnStock] = useState(false)
+  const [soloFavoritos, setSoloFavoritos] = useState(false)
+  const [favoritos, setFavoritos] = useState<number[]>(() => {
+    try {
+      const raw = localStorage.getItem('nexoshop_favoritos')
+      return raw ? (JSON.parse(raw) as number[]) : []
+    } catch {
+      return []
+    }
+  })
   const [sort, setSort] = useState('fechaCreacion,desc')
   const [page, setPage] = useState(0)
 
@@ -76,12 +86,21 @@ export function CatalogPage() {
     setMobileFiltersOpen(false)
   }, [])
 
+  const toggleFavorito = useCallback((idProducto: number) => {
+    setFavoritos((prev) => {
+      const next = prev.includes(idProducto) ? prev.filter((id) => id !== idProducto) : [...prev, idProducto]
+      try { localStorage.setItem('nexoshop_favoritos', JSON.stringify(next)) } catch {}
+      return next
+    })
+  }, [])
+
   const limpiarFiltros = useCallback(() => {
     setQ('')
     setIdCategoria(undefined)
     setAppliedMin(undefined)
     setAppliedMax(undefined)
     setSoloEnStock(false)
+    setSoloFavoritos(false)
     setPage(0)
     setSearchParams({})
     setMobileFiltersOpen(false)
@@ -91,7 +110,10 @@ export function CatalogPage() {
     (idCategoria ? 1 : 0) +
     (appliedMin !== undefined || appliedMax !== undefined ? 1 : 0) +
     (soloEnStock ? 1 : 0) +
+    (soloFavoritos ? 1 : 0) +
     (q ? 1 : 0)
+
+  const displayedProductos = soloFavoritos ? productos.filter((p) => favoritos.includes(p.idProducto)) : productos
 
   const selectedCatName = categorias.find((c) => c.idCategoria === idCategoria)?.nombre
 
@@ -155,7 +177,7 @@ export function CatalogPage() {
         onApply={handleApplyPrice}
       />
 
-      <div className="border-t border-slate-200 pt-4">
+      <div className="border-t border-slate-200 pt-4 flex flex-col gap-2">
         <label className="flex items-center justify-between text-sm text-slate-700 cursor-pointer py-1">
           <span>Solo productos en stock</span>
           <input
@@ -163,6 +185,17 @@ export function CatalogPage() {
             checked={soloEnStock}
             onChange={(e) => { setSoloEnStock(e.target.checked); setPage(0) }}
             className="h-4 w-4 accent-blue-600 cursor-pointer"
+          />
+        </label>
+        <label className="flex items-center justify-between text-sm text-slate-700 cursor-pointer py-1">
+          <span className="inline-flex items-center gap-1.5">
+            <Heart className="h-3.5 w-3.5 text-rose-500" /> Mis favoritos ({favoritos.length})
+          </span>
+          <input
+            type="checkbox"
+            checked={soloFavoritos}
+            onChange={(e) => setSoloFavoritos(e.target.checked)}
+            className="h-4 w-4 accent-rose-500 cursor-pointer"
           />
         </label>
       </div>
@@ -319,7 +352,7 @@ export function CatalogPage() {
                   <Card key={n} className="h-72 sm:h-80 animate-pulse bg-slate-100" />
                 ))}
               </div>
-            ) : productos.length === 0 ? (
+            ) : displayedProductos.length === 0 ? (
               <Card className="p-8 sm:p-12 text-center flex flex-col items-center gap-3">
                 <PackageX className="h-10 w-10 text-slate-400" />
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">No encontramos productos con esos filtros</h2>
@@ -328,12 +361,23 @@ export function CatalogPage() {
               </Card>
             ) : (
               <div className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 transition-opacity duration-200 ${isFetching ? 'opacity-65' : 'opacity-100'}`}>
-                {productos.map((p) => {
+                {displayedProductos.map((p) => {
                   const agotado = p.stock === 0
+                  const esFav = favoritos.includes(p.idProducto)
                   const badgeVariant = agotado ? 'red' : p.stock <= 5 ? 'amber' : 'green'
                   const stockLabel = agotado ? 'Agotado' : p.stock <= 5 ? `Últimas ${p.stock} uds` : `${p.stock} en stock`
                   return (
-                    <Card key={p.idProducto} className="group overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                    <Card key={p.idProducto} className="group overflow-hidden flex flex-col hover:shadow-md transition-shadow relative">
+                      <button
+                        type="button"
+                        aria-label={esFav ? `Quitar ${p.nombre} de favoritos` : `Guardar ${p.nombre} en favoritos`}
+                        onClick={() => toggleFavorito(p.idProducto)}
+                        className={`absolute top-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-xs transition-colors cursor-pointer ${
+                          esFav ? 'bg-rose-500 border-rose-500 text-white shadow-sm' : 'bg-white/90 border-slate-200 text-slate-500 hover:text-rose-500'
+                        }`}
+                      >
+                        <Heart className={`h-4 w-4 ${esFav ? 'fill-current' : ''}`} />
+                      </button>
                       <Link to={`/productos/${p.idProducto}`} className="relative aspect-[16/10] sm:aspect-[4/3] bg-slate-100 flex items-center justify-center overflow-hidden">
                         {p.imagenUrl ? (
                           <img
@@ -396,6 +440,7 @@ export function CatalogPage() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   )
 }
